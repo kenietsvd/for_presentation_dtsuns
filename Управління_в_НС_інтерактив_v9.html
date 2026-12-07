@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управління в надзвичайних ситуаціях — інтерактивний тренінг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070C14;
+  --bg2:#0A1220;
+  --panel:#0E1826;
+  --panel2:#122032;
+  --line:#1D2E44;
+  --line2:#2A4160;
+  --text:#E9EFF7;
+  --dim:#8DA2BB;
+  --dim2:#5E7390;
+  --orange:#FF7A1E;
+  --orange-soft:rgba(255,122,30,.14);
+  --amber:#FFB020;
+  --blue:#4C8DFF;
+  --blue-soft:rgba(76,141,255,.13);
+  --red:#FF5252;
+  --green:#3AD68F;
+  --violet:#9B7BFF;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1000px 500px at 80% -10%, rgba(76,141,255,.08), transparent 60%),
+    radial-gradient(800px 500px at 5% 110%, rgba(255,122,30,.07), transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(120,150,190,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,190,.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(7,12,20,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-badge{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--orange),#FF9E4D);
+  display:grid;place-items:center;color:#14100B;font-family:'Unbounded';font-weight:800;font-size:13px;
+  box-shadow:0 0 18px rgba(255,122,30,.35);
+}
+.brand-name{font-family:'Unbounded';font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1.25}
+.brand-name span{display:block;color:var(--dim);font-family:'JetBrains Mono';font-size:9.5px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+.navbtn{
+  background:none;border:none;color:var(--dim);cursor:pointer;
+  font-family:'JetBrains Mono';font-size:12.5px;letter-spacing:.05em;
+  padding:8px 12px;border-radius:8px;white-space:nowrap;transition:.2s;
+}
+.navbtn:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.navbtn.active{color:var(--orange);background:var(--orange-soft)}
+.langsw{
+  display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-shrink:0;margin-left:8px;
+}
+.langsw button{
+  background:none;border:none;color:var(--dim);cursor:pointer;
+  font-family:'JetBrains Mono';font-weight:700;font-size:11px;padding:7px 11px;transition:.2s;
+}
+.langsw button.on{background:var(--orange);color:#14100B}
+
+/* ===== Screens ===== */
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 20px 70px}
+.screen{display:none;animation:screenIn .45s cubic-bezier(.2,.7,.2,1)}
+.screen.on{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.eyebrow{
+  font-family:'JetBrains Mono';font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--orange)}
+h1{font-family:'Unbounded';font-weight:800;line-height:1.08;font-size:clamp(30px,5.4vw,58px);letter-spacing:-.01em}
+h2{font-family:'Unbounded';font-weight:600;font-size:clamp(24px,3.4vw,38px);line-height:1.15;margin-bottom:10px}
+.lede{color:var(--dim);font-size:18px;line-height:1.7;max-width:720px}
+.section-head{padding:56px 0 30px}
+
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 40px;min-height:calc(100vh - 62px)}
+.hero h1 .hl{color:var(--orange)}
+.hero .lede{margin:22px 0 30px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chip{
+  border:1px solid var(--line2);border-radius:999px;padding:8px 15px;
+  font-family:'JetBrains Mono';font-size:13px;color:var(--dim);
+  display:flex;gap:8px;align-items:center;background:rgba(14,24,38,.6);
+}
+.chip b{color:var(--text);font-weight:700}
+.chip i{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  font-family:'Manrope';font-weight:700;font-size:14px;cursor:pointer;border-radius:11px;
+  padding:13px 22px;transition:.2s;border:1px solid transparent;
+}
+.btn-primary{background:var(--orange);color:#14100B;box-shadow:0 6px 24px rgba(255,122,30,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,122,30,.4)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--dim);background:rgba(255,255,255,.04)}
+
+/* radar */
+.radar-wrap{display:grid;place-items:center;position:relative}
+.radar{width:min(400px,80vw);height:min(400px,80vw);position:relative}
+.radar svg{width:100%;height:100%;overflow:visible}
+.sweep{
+  transform-origin:200px 200px;
+  animation:sweep 4.5s linear infinite;
+}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{animation:blip 4.5s ease-out infinite}
+@keyframes blip{0%,12%{opacity:0}16%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+.radar-tag{
+  position:absolute;font-family:'JetBrains Mono';font-size:10px;color:var(--dim);
+  background:rgba(14,24,38,.85);border:1px solid var(--line);border-radius:7px;padding:5px 9px;
+  backdrop-filter:blur(4px);
+}
+
+/* ===== Architecture (home) ===== */
+.arch-root{
+  background:linear-gradient(135deg,#12325E,#0E1E38);
+  border:1.5px solid var(--blue);border-radius:18px;padding:26px 30px;text-align:center;
+  cursor:pointer;transition:.25s;box-shadow:0 0 40px rgba(76,141,255,.2);
+  max-width:860px;margin:0 auto;
+}
+.arch-root:hover{transform:translateY(-3px);box-shadow:0 10px 55px rgba(76,141,255,.35)}
+.arch-root .art{font-family:'Unbounded';font-weight:700;font-size:clamp(15px,2.2vw,21px);line-height:1.35;letter-spacing:.02em}
+.arch-root .ars{font-family:'JetBrains Mono';font-size:12px;color:#9DB8DE;margin-top:10px;letter-spacing:.04em}
+.arch-connector{width:2px;height:34px;background:var(--line2);margin:0 auto}
+.arch-sec{
+  font-family:'Unbounded';font-weight:600;font-size:clamp(13px,1.7vw,16px);
+  display:flex;align-items:center;gap:13px;margin:26px 0 15px;color:var(--text);
+}
+.arch-sec span{
+  font-family:'JetBrains Mono';font-weight:700;font-size:12px;color:var(--orange);
+  border:1px solid rgba(255,122,30,.5);border-radius:8px;padding:5px 9px;flex-shrink:0;
+}
+.arch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.arch-chip{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 15px;
+  cursor:pointer;transition:.22s;position:relative;overflow-wrap:break-word;
+  display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:86px;
+}
+.arch-chip:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.arch-chip .act{font-weight:700;font-size:13.5px;line-height:1.4}
+.arch-chip .asub{font-family:'JetBrains Mono';font-size:10px;color:var(--dim2);line-height:1.4}
+.arch-chip.arf{border-left:3px solid var(--line2)}
+.arch-chip.arf:hover{border-left-color:var(--orange);border-color:var(--orange)}
+.arch-chip .spec{
+  position:absolute;top:-9px;right:12px;font-family:'JetBrains Mono';font-weight:700;font-size:9.5px;
+  letter-spacing:.14em;background:var(--orange);color:#14100B;border-radius:6px;padding:3px 8px;
+}
+.og-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.og-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;
+  cursor:pointer;transition:.22s;
+}
+.og-card:hover{border-color:#2FB39A;transform:translateY(-2px)}
+.og-card.open{border-color:#2FB39A;box-shadow:0 0 24px rgba(47,179,154,.2)}
+.og-head{
+  background:linear-gradient(135deg,#14584C,#0E3B34);font-family:'Unbounded';font-weight:600;
+  font-size:12px;line-height:1.4;padding:14px 13px;text-align:center;min-height:66px;
+  display:grid;place-items:center;overflow-wrap:break-word;
+}
+.og-exp{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.og-list{padding:10px 13px 4px;display:grid;gap:6px}
+.og-obl{font-size:12.5px;color:var(--dim);line-height:1.45;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.03)}
+.og-obl.coord{color:var(--text);font-weight:700;background:rgba(255,122,30,.1)}
+.og-obl b{color:var(--red)}
+.og-hint{font-family:'JetBrains Mono';font-size:9.5px;color:var(--dim2);padding:8px 13px 11px;letter-spacing:.04em}
+.og-card.open .og-hint{display:none}
+.arch-note{
+  margin-top:22px;color:var(--dim);font-size:14px;line-height:1.6;border:1px dashed var(--line2);
+  border-radius:11px;padding:13px 17px;
+}
+.arch-note b{color:var(--red);margin-right:5px}
+@media (max-width:1100px){.arch-grid{grid-template-columns:repeat(3,1fr)}.og-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.arch-grid{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.arch-grid,.og-grid{grid-template-columns:1fr}}
+
+/* ===== Cards / generic ===== */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{
+  background:linear-gradient(180deg,var(--panel),rgba(14,24,38,.6));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  overflow-wrap:break-word;word-break:break-word;
+  transition:.25s;position:relative;overflow:hidden;
+}
+.card.click{cursor:pointer}
+.card.click:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.num{
+  font-family:'Unbounded';font-weight:800;font-size:13px;letter-spacing:.05em;
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;
+}
+.card h3{font-family:'Unbounded';font-weight:600;font-size:17px;line-height:1.4;margin-bottom:10px}
+.card p{color:var(--dim);font-size:15.5px;line-height:1.65}
+.count-pill{
+  position:absolute;top:18px;right:18px;font-family:'JetBrains Mono';font-size:12px;
+  color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 9px;
+}
+.expander{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.dept-list{display:grid;gap:8px;padding-top:16px}
+.dept{
+  display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.55;overflow-wrap:break-word;color:var(--text);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:12px 15px;
+  opacity:0;transform:translateX(-8px);
+}
+.card.open .dept{animation:deptIn .4s forwards}
+@keyframes deptIn{to{opacity:1;transform:none}}
+.dept i{width:6px;height:6px;border-radius:2px;margin-top:6px;flex-shrink:0}
+.hint{font-family:'JetBrains Mono';font-size:12px;color:var(--dim2);letter-spacing:.06em;margin-top:14px;display:flex;align-items:center;gap:7px}
+.hint::before{content:'↳'}
+.card.open .hint::before{content:'↰'}
+
+/* ===== RCUNS ===== */
+.rc-card .icon{font-size:28px;margin-bottom:14px;display:block}
+.rc-card ul{list-style:none;display:grid;gap:7px;margin-top:12px}
+.rc-card li{color:var(--dim);font-size:15px;line-height:1.55;padding-left:17px;position:relative}
+.rc-card li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:2px;background:var(--blue)}
+.rc-card{border-top:1px solid var(--line)}
+.rc-card:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset, 0 14px 34px rgba(0,0,0,.35)}
+
+/* ===== MOG orbit ===== */
+.mog-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
+.orbit-box{position:relative;aspect-ratio:1;max-width:560px;margin:0 auto;width:100%}
+.orbit-ring{position:absolute;inset:6%;border:1px dashed var(--line2);border-radius:50%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:33%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#1B3050,var(--panel));
+  border:1px solid var(--line2);display:grid;place-items:center;text-align:center;
+  font-family:'Unbounded';font-weight:600;font-size:clamp(13px,1.8vw,17px);line-height:1.3;padding:12px;
+  box-shadow:0 0 45px rgba(76,141,255,.22), inset 0 0 25px rgba(76,141,255,.1);
+}
+.orbit-core::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(76,141,255,.3);animation:pulse-ring 2.6s ease-out infinite}
+@keyframes pulse-ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.mog-node{
+  position:absolute;width:31%;transform:translate(-50%,-50%);
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px;
+  text-align:center;cursor:pointer;transition:.22s;z-index:2;
+}
+.mog-node .mi{font-size:23px;display:block;margin-bottom:6px}
+.mog-node .mt{font-family:'Manrope';font-weight:700;font-size:clamp(11px,1.4vw,14.5px);line-height:1.35;overflow-wrap:break-word}
+.mog-node:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--amber)}
+.mog-node.sel{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,176,32,.16),var(--panel));box-shadow:0 0 26px rgba(255,176,32,.25)}
+.mog-detail{position:sticky;top:84px}
+.level-eq{
+  display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;
+  font-family:'Unbounded';font-weight:600;font-size:13px;margin-bottom:22px;
+}
+.level-eq .lv{border:1px solid var(--line2);border-radius:10px;padding:9px 16px;background:var(--panel)}
+.level-eq .eq{color:var(--amber);font-size:20px}
+.src-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.src-tag{
+  font-family:'JetBrains Mono';font-size:12px;letter-spacing:.03em;
+  border:1px solid var(--line2);border-radius:8px;padding:6px 10px;color:var(--text);
+  background:rgba(255,255,255,.03);
+  opacity:0;transform:translateY(6px);animation:deptIn .35s forwards;
+}
+
+/* ===== ODS chain ===== */
+.ods-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:34px;align-items:start}
+.chain{display:flex;flex-direction:column;gap:0;position:relative}
+.chain-node{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 18px;
+  display:flex;gap:15px;align-items:center;cursor:pointer;transition:.22s;position:relative;z-index:2;
+}
+.chain-node:hover{border-color:var(--line2);transform:translateX(4px)}
+.chain-node.lit{border-color:var(--orange);box-shadow:0 0 22px rgba(255,122,30,.22);background:linear-gradient(180deg,rgba(255,122,30,.1),var(--panel))}
+.chain-node .cn-ic{
+  width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex-shrink:0;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.chain-node.lit .cn-ic{background:var(--orange-soft);border-color:rgba(255,122,30,.5)}
+.chain-node .cn-t{font-weight:800;font-size:17px;font-family:'Manrope'}
+.chain-node .cn-s{color:var(--dim);font-size:14.5px;line-height:1.5;margin-top:3px}
+.chain-link{
+  width:2px;height:34px;margin-left:43px;background:var(--line2);position:relative;z-index:1;
+}
+.chain-link .dot{
+  position:absolute;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;
+  background:var(--orange);box-shadow:0 0 12px var(--orange);opacity:0;top:0;
+}
+.chain-link.flow .dot{animation:flowdot .5s linear forwards}
+@keyframes flowdot{0%{opacity:1;top:-4px}100%{opacity:1;top:calc(100% - 4px)}}
+.sim-bar{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.sim-status{font-family:'JetBrains Mono';font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.sim-status .led{width:9px;height:9px;border-radius:50%;background:var(--dim2)}
+.sim-status.run .led{background:var(--green);box-shadow:0 0 10px var(--green);animation:ledblink .7s infinite alternate}
+@keyframes ledblink{to{opacity:.4}}
+.role-cards{display:grid;gap:14px}
+.role-card{border-left:none}
+.role-card .rl{
+  font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 9px;border-radius:7px;display:inline-block;margin-bottom:10px;
+}
+.role-card ul{list-style:none;display:grid;gap:6px;margin-top:10px}
+.role-card li{color:var(--dim);font-size:15px;line-height:1.55;padding-left:16px;position:relative}
+.role-card li::before{content:'▸';position:absolute;left:0;color:var(--orange);font-size:11px}
+
+/* ===== ODS extras ===== */
+.facts-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 28px}
+.fact{
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel);
+  overflow-wrap:break-word;
+}
+.fact b{font-family:'Unbounded';font-weight:700;font-size:20px;color:var(--orange);display:block;margin-bottom:5px}
+.fact span{color:var(--dim);font-size:13.5px;line-height:1.4;display:block}
+.algo-wrap{margin-top:44px}
+.algo-track{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.algo-step{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px 16px;
+  position:relative;overflow-wrap:break-word;transition:.25s;cursor:default;
+}
+.algo-step:hover{border-color:var(--orange);transform:translateY(-3px)}
+.algo-step .an{
+  font-family:'JetBrains Mono';font-weight:700;font-size:11.5px;color:var(--orange);
+  letter-spacing:.14em;display:block;margin-bottom:10px;
+}
+.algo-step .ai{font-size:24px;display:block;margin-bottom:10px}
+.algo-step h4{font-family:'Unbounded';font-weight:600;font-size:14px;line-height:1.35;margin-bottom:8px}
+.algo-step p{color:var(--dim);font-size:14px;line-height:1.55}
+@media (max-width:980px){.algo-track{grid-template-columns:repeat(2,1fr)}.facts-strip{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.algo-track{grid-template-columns:1fr}}
+
+/* ===== Call scenarios ===== */
+.scen-block{margin:10px 0 44px}
+.scen-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 16px}
+.scen-tab{
+  font-family:'Manrope';font-weight:700;font-size:14.5px;cursor:pointer;border-radius:11px;
+  padding:12px 19px;border:1px solid var(--line2);background:var(--panel);color:var(--text);transition:.2s;
+}
+.scen-tab:hover{transform:translateY(-2px)}
+.scen-tab.sel{background:var(--orange);border-color:var(--orange);color:#14100B;box-shadow:0 6px 22px rgba(255,122,30,.3)}
+.scen-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.scen-legend span{display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:12px;color:var(--dim)}
+.scen-legend i{width:22px;height:4px;border-radius:3px;display:inline-block}
+.scen-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:22px;align-items:start}
+.scen-svgbox{background:linear-gradient(180deg,var(--panel),rgba(14,24,38,.4));border:1px solid var(--line);border-radius:18px;padding:20px;overflow-x:auto}
+.scen-svgbox svg{width:100%;min-width:640px;height:auto;display:block;overflow:visible}
+.snode rect{stroke:var(--line2);stroke-width:1.2;transition:.3s}
+.snode.lit rect{stroke-width:2;filter:drop-shadow(0 0 12px rgba(255,255,255,.25))}
+.snode.lit-o rect{stroke:var(--orange);filter:drop-shadow(0 0 12px rgba(255,122,30,.55))}
+.snode.lit-b rect{stroke:var(--blue);filter:drop-shadow(0 0 12px rgba(76,141,255,.55))}
+.snode.lit-g rect{stroke:var(--green);filter:drop-shadow(0 0 12px rgba(58,214,143,.55))}
+.snode .nt{fill:var(--text);font-family:'Unbounded';font-weight:600}
+.snode .ns{fill:#8DA2BB;font-family:'JetBrains Mono'}
+.spath{stroke:var(--line2);stroke-width:2;fill:none;transition:.25s}
+.spath.lit-o{stroke:var(--orange);stroke-width:3;marker-end:url(#arrO)}
+.spath.lit-b{stroke:var(--blue);stroke-width:3;marker-end:url(#arrB)}
+.spath.lit-g{stroke:var(--green);stroke-width:3;marker-end:url(#arrG)}
+.spath.rev{marker-end:none !important;marker-start:none}
+.spath.rev.lit-o{marker-start:url(#arrO)}
+.spath.rev.lit-b{marker-start:url(#arrB)}
+.spath.rev.lit-g{marker-start:url(#arrG)}
+.scen-steps{display:grid;gap:10px}
+.scen-steps .st-title{font-family:'Unbounded';font-weight:600;font-size:16px;line-height:1.4;margin-bottom:6px}
+.scen-step{
+  display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+  border-radius:11px;padding:13px 15px;font-size:14.5px;line-height:1.55;color:var(--dim);
+  opacity:.35;transition:.4s;overflow-wrap:break-word;
+}
+.scen-step.on{opacity:1;color:var(--text);border-color:var(--line2)}
+.scen-step .sn{
+  font-family:'Unbounded';font-weight:800;font-size:12px;flex-shrink:0;
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  border:1px solid var(--line2);color:var(--dim);transition:.4s;
+}
+.scen-step.on .sn{background:var(--orange);border-color:var(--orange);color:#14100B}
+
+/* 112 modes */
+.mode-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.mode-tab{
+  font-family:'Manrope';font-weight:800;font-size:15px;cursor:pointer;border-radius:12px;
+  padding:13px 24px;border:1px solid var(--line2);background:var(--panel);color:var(--text);transition:.22s;
+}
+.mode-tab.sel{background:var(--blue);border-color:var(--blue);color:#0B0F16;box-shadow:0 6px 24px rgba(76,141,255,.35)}
+.mode-tab:hover{transform:translateY(-2px)}
+.svc-btn.disabled{opacity:.35;pointer-events:none}
+.s112-status{
+  margin-top:18px;text-align:center;font-family:'JetBrains Mono';font-size:13.5px;color:var(--dim);
+  min-height:22px;transition:.3s;
+}
+.s112-status b{color:var(--text)}
+
+/* presentation button + mode */
+.presbtn{
+  font-family:'Manrope';font-weight:800;font-size:12.5px;cursor:pointer;border-radius:9px;
+  padding:8px 14px;border:1px solid var(--orange);background:var(--orange-soft);color:var(--orange);
+  transition:.2s;flex-shrink:0;margin-left:8px;white-space:nowrap;
+}
+.presbtn:hover{background:var(--orange);color:#14100B}
+.presbtn.on{background:var(--red);border-color:var(--red);color:#fff;animation:ledblink 1s infinite alternate}
+body.pres-mode .kbd-hint{display:none}
+
+@media (max-width:980px){.scen-grid{grid-template-columns:1fr}}
+
+/* ===== 112 ===== */
+.s112-wrap{background:linear-gradient(180deg,var(--panel),rgba(14,24,38,.4));border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;overflow:hidden}
+.s112-svgbox{width:100%;max-width:960px;margin:0 auto}
+.s112-svgbox svg{width:100%;height:auto;display:block;overflow:visible}
+.svc-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.svc-btn{
+  font-family:'JetBrains Mono';font-weight:700;font-size:14px;cursor:pointer;
+  border-radius:10px;padding:11px 16px;border:1px solid var(--line2);background:var(--panel);color:var(--text);
+  transition:.2s;display:flex;gap:9px;align-items:center;
+}
+.svc-btn:hover{transform:translateY(-2px)}
+.svc-btn i{width:9px;height:9px;border-radius:50%}
+.node-rect{fill:var(--panel2);stroke:var(--line2);transition:.3s}
+.node-lit .node-rect{filter:drop-shadow(0 0 10px rgba(255,122,30,.6))}
+.s112node .badge,#callerNode .badge{transition:.3s}
+.node-lit .badge{filter:drop-shadow(0 0 14px rgba(255,255,255,.5));fill-opacity:.3}
+.droute{opacity:.1;transition:.3s}
+.mode-direct .droute{opacity:.55}
+.mode-direct .route:not(.droute):not(#routeA){opacity:.18}
+.mode-via #routeA{opacity:1}
+.mode-direct #routeA{opacity:.15}
+.svg-label{fill:var(--text);font-family:'Manrope';font-weight:700}
+.svg-sub{fill:#8DA2BB;font-family:'JetBrains Mono'}
+.route{stroke:var(--line2);stroke-width:2;fill:none;transition:.3s}
+.route.lit{stroke:var(--orange)}
+.callpulse{opacity:0}
+.direct-note{
+  margin-top:22px;border:1px dashed var(--line2);border-radius:12px;padding:17px 20px;
+  color:var(--dim);font-size:15.5px;line-height:1.6;max-width:860px;margin-left:auto;margin-right:auto;
+}
+.direct-note b{color:var(--text)}
+
+/* ===== Stages ===== */
+.stage-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}
+.stage-track{display:grid;gap:14px}
+.stage{
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;cursor:pointer;transition:.3s;
+  background:var(--panel);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+  opacity:.45;
+}
+.stage:hover{opacity:.8}
+.stage.armed{opacity:1;transform:translateX(0)}
+.stage .st-num{
+  font-family:'Unbounded';font-weight:800;font-size:15px;width:46px;height:46px;border-radius:12px;
+  display:grid;place-items:center;border:1px solid var(--line2);color:var(--dim);transition:.3s;
+}
+.stage.armed .st-num{color:#14100B;border-color:transparent}
+.stage .st-t{font-family:'Unbounded';font-weight:600;font-size:17px;margin-bottom:4px;overflow-wrap:break-word}
+.stage .st-who{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.stage-acts{display:flex;flex-wrap:wrap;gap:7px}
+.act-tag{
+  font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--dim);
+  transition:.3s;
+}
+.stage.armed .act-tag{color:var(--text);background:rgba(255,255,255,.04)}
+.sev-panel{position:sticky;top:84px}
+.sev-gauge{
+  height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:16px 0 10px;
+}
+.sev-fill{
+  height:100%;width:0%;border-radius:999px;transition:width .6s cubic-bezier(.2,.7,.2,1), background .6s;
+  background:var(--green);
+}
+.sev-label{font-family:'JetBrains Mono';font-size:11px;color:var(--dim);display:flex;justify-content:space-between}
+.sev-name{font-family:'Unbounded';font-weight:600;font-size:18px;line-height:1.35;margin-top:14px;min-height:50px}
+.forces{display:grid;gap:8px;margin-top:16px}
+.force{
+  display:flex;gap:10px;align-items:center;font-size:13.5px;font-family:'JetBrains Mono';
+  color:var(--dim2);transition:.3s;
+}
+.force .fdot{width:8px;height:8px;border-radius:50%;background:var(--line2);transition:.3s}
+.force.on{color:var(--text)}
+.force.on .fdot{background:var(--green);box-shadow:0 0 9px var(--green)}
+
+/* ===== Plan ===== */
+.plan-track{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.plan-step{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 20px;overflow-wrap:break-word;text-align:left;
+  cursor:pointer;transition:.25s;position:relative;
+}
+.plan-step:hover{transform:translateY(-4px);border-color:var(--violet)}
+.plan-step .pn{
+  font-family:'Unbounded';font-weight:800;font-size:30px;color:transparent;
+  -webkit-text-stroke:1.5px var(--violet);margin-bottom:14px;display:block;
+}
+.plan-step h3{font-family:'Unbounded';font-size:15px;font-weight:600;margin-bottom:9px;line-height:1.35}
+.plan-step p{color:var(--dim);font-size:14.5px;line-height:1.6}
+
+/* ===== Network pyramid ===== */
+.net-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0}
+.pyr-lv{
+  position:relative;height:92px;display:grid;place-items:center;cursor:pointer;transition:.28s;
+  clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+}
+.pyr-lv .pt{font-family:'Unbounded';font-weight:600;font-size:clamp(12px,1.6vw,16px);text-align:center;padding:0 16%;line-height:1.3;pointer-events:none}
+.pyr-lv:hover{filter:brightness(1.25)}
+.pyr-lv.sel{box-shadow:inset 0 0 0 2px var(--blue), 0 0 34px rgba(76,141,255,.35);background:linear-gradient(180deg,rgba(76,141,255,.28),var(--panel2))}
+.pyr-lv:nth-child(1){width:44%}
+.pyr-lv:nth-child(2){width:62%}
+.pyr-lv:nth-child(3){width:80%}
+.pyr-lv:nth-child(4){width:98%;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.net-detail .who{color:var(--blue);font-weight:700;font-size:15.5px;margin-bottom:10px;line-height:1.45}
+.net-tag{display:inline-block;font-family:'JetBrains Mono';font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;color:var(--amber);margin-top:16px}
+.personnel-badge{
+  margin-top:18px;text-align:right;font-size:16px;color:var(--dim);
+  font-family:'Manrope';font-weight:600;
+}
+.personnel-badge b{font-family:'Unbounded';font-size:22px;color:var(--orange);margin-left:6px}
+
+/* ===== Areas fan ===== */
+.areas-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
+.fan-box{position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:10/7.4}
+.fan-core{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:56%;aspect-ratio:2/1;border-radius:300px 300px 0 0;
+  background:radial-gradient(circle at 50% 100%,#1B3050,var(--panel));
+  border:1px solid var(--line2);border-bottom:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-family:'Unbounded';font-weight:600;font-size:clamp(13px,1.8vw,18px);padding:14px 18px 6px;
+  box-shadow:0 0 45px rgba(76,141,255,.2) inset;
+}
+.fan-core span{font-family:'Manrope';font-weight:500;font-style:italic;font-size:clamp(11px,1.3vw,13.5px);color:var(--dim);margin-top:6px}
+.area-node{
+  position:absolute;transform:translate(-50%,-50%);width:29%;
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 10px;
+  text-align:center;cursor:pointer;transition:.22s;overflow-wrap:break-word;
+}
+.area-node .ai{font-size:24px;display:block;margin-bottom:6px}
+.area-node .at{font-weight:700;font-size:clamp(11px,1.4vw,14.5px);line-height:1.3}
+.area-node:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--blue)}
+.area-node.sel{border-color:var(--blue);background:linear-gradient(180deg,var(--blue-soft),var(--panel));box-shadow:0 0 26px rgba(76,141,255,.3)}
+
+/* ===== Forces wave ===== */
+.wave-box{background:linear-gradient(180deg,var(--panel),rgba(14,24,38,.4));border:1px solid var(--line);border-radius:18px;padding:26px 22px 8px;overflow-x:auto}
+.wave-box svg{width:100%;min-width:760px;height:auto;display:block;overflow:visible}
+.wnode{cursor:pointer}
+.wnode circle.wc{fill:var(--panel2);stroke:var(--line2);stroke-width:1.5;transition:.25s}
+.wnode:hover circle.wc{stroke:var(--blue)}
+.wnode.sel circle.wc{fill:var(--blue);stroke:var(--blue);filter:drop-shadow(0 0 12px rgba(76,141,255,.7))}
+.wnode text{fill:var(--text);font-family:'Unbounded';font-weight:700;font-size:17px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.wnode.sel text{fill:#0B0F16}
+.wnode .wlabel{font-family:'Manrope';font-weight:700;font-size:11.5px;fill:var(--dim)}
+.wnode.sel .wlabel{fill:var(--text)}
+.force-detail{margin-top:20px}
+.force-detail .card{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.force-detail .fic{
+  width:64px;height:64px;border-radius:15px;display:grid;place-items:center;font-size:30px;
+  background:var(--blue-soft);border:1px solid var(--line2);flex-shrink:0;
+}
+.forces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.fg-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.22s;
+  display:flex;gap:12px;align-items:center;overflow-wrap:break-word;
+}
+.fg-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.fg-card.sel{border-color:var(--blue);background:linear-gradient(180deg,var(--blue-soft),var(--panel))}
+.fg-card .n{font-family:'Unbounded';font-weight:800;font-size:14px;color:var(--blue);flex-shrink:0;width:28px}
+.fg-card .t{font-weight:700;font-size:14px;line-height:1.35}
+@media (max-width:980px){
+  .net-wrap,.areas-wrap{grid-template-columns:1fr}
+  .forces-grid{grid-template-columns:repeat(2,1fr)}
+  .pyr-lv{height:78px}
+}
+@media (max-width:600px){.forces-grid{grid-template-columns:1fr}}
+
+/* ===== PPU ===== */
+.ppu-scene{
+  background:linear-gradient(180deg,#0B1524 0%,#0E1826 70%,#101A28 100%);
+  border:1px solid var(--line);border-radius:20px;padding:22px 22px 0;overflow:hidden;position:relative;
+}
+.ppu-scene svg{width:100%;max-width:920px;margin:0 auto;display:block;overflow:visible}
+.ppu-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ppu-phase{font-family:'JetBrains Mono';font-size:13px;color:var(--dim);display:flex;gap:9px;align-items:center;min-height:20px}
+.ppu-phase .led{width:9px;height:9px;border-radius:50%;background:var(--dim2)}
+.ppu-phase.run .led{background:var(--orange);box-shadow:0 0 10px var(--orange);animation:ledblink .8s infinite alternate}
+.ppu-phase.done .led{background:var(--green);box-shadow:0 0 10px var(--green)}
+/* deployable parts */
+#ppuSvg .mast{transform:scaleY(0);transform-origin:center bottom;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
+#ppuSvg .mast2{transition-delay:.25s}
+#ppuSvg .mast-top{opacity:0;transition:opacity .4s 1s}
+#ppuSvg .starlink{opacity:0;transform:translateY(8px);transition:all .5s .6s}
+#ppuSvg .waves circle{opacity:0}
+#ppuSvg .beam{opacity:0;transition:opacity .8s 1.4s}
+#ppuSvg .drone{opacity:0;transition:opacity .4s}
+#ppuSvg .ws{opacity:0;transition:opacity .35s}
+#ppuSvg .sat-link{opacity:0;stroke-dasharray:6 7;transition:opacity .5s}
+.ppu-scene.deployed #ppuSvg .mast{transform:scaleY(1)}
+.ppu-scene.deployed #ppuSvg .mast-top{opacity:1}
+.ppu-scene.deployed #ppuSvg .starlink{opacity:1;transform:none}
+.ppu-scene.deployed #ppuSvg .beam{opacity:.55}
+.ppu-scene.deployed #ppuSvg .sat-link{opacity:.8;animation:dashmove 1.4s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-26}}
+.ppu-scene.deployed #ppuSvg .waves circle{animation:wave 2.4s ease-out infinite}
+#ppuSvg .waves circle:nth-child(2){animation-delay:.8s !important}
+#ppuSvg .waves circle:nth-child(3){animation-delay:1.6s !important}
+@keyframes wave{0%{opacity:.8;r:6}100%{opacity:0;r:60}}
+.ppu-scene.deployed #ppuSvg .drone{opacity:1;animation:dronefly 5s ease-in-out 1.6s infinite alternate}
+@keyframes dronefly{0%{transform:translate(0,0)}50%{transform:translate(40px,-26px)}100%{transform:translate(-30px,-12px)}}
+.ppu-scene.deployed #ppuSvg .ws{opacity:1}
+#ppuSvg .ws-dot{animation:wsblink 1.6s infinite alternate}
+@keyframes wsblink{to{opacity:.35}}
+.ppu-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 34px}
+.ppu-stat{border:1px solid var(--line);border-radius:13px;padding:18px;background:var(--panel);text-align:center}
+.ppu-stat b{font-family:'Unbounded';font-weight:700;font-size:24px;color:var(--orange);display:block;margin-bottom:6px}
+.ppu-stat span{color:var(--dim);font-size:13.5px;line-height:1.4}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.cap-card{
+  background:linear-gradient(180deg,var(--panel),rgba(14,24,38,.55));
+  border:1px solid var(--line);border-radius:15px;padding:20px 18px;cursor:pointer;transition:.25s;
+  position:relative;overflow:hidden;overflow-wrap:break-word;
+}
+.cap-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  opacity:0;transition:.3s;
+}
+.cap-card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.cap-card:hover::before{opacity:1}
+.cap-card .ci{font-size:28px;display:block;margin-bottom:12px}
+.cap-card h4{font-family:'Unbounded';font-weight:600;font-size:14.5px;margin-bottom:8px;line-height:1.3}
+.cap-card p{color:var(--dim);font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.fleet-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;cursor:pointer;transition:.22s;
+  overflow-wrap:break-word;
+}
+.fleet-card:hover{transform:translateY(-3px);border-color:var(--orange)}
+.fleet-card .fo{font-weight:800;font-size:14.5px;line-height:1.35;margin-bottom:7px}
+.fleet-card .fv{font-family:'JetBrains Mono';font-size:11px;color:var(--dim2);line-height:1.5;margin-bottom:11px}
+.fleet-card .fs{display:inline-block;font-family:'JetBrains Mono';font-size:11px;color:var(--amber);border:1px solid rgba(255,176,32,.4);border-radius:999px;padding:4px 11px}
+.ppu-fnote{margin-top:20px;color:var(--dim2);font-size:13px;line-height:1.6;font-family:'JetBrains Mono'}
+@media (max-width:1100px){.cap-grid{grid-template-columns:repeat(2,1fr)}.fleet-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.cap-grid,.fleet-grid{grid-template-columns:1fr}.ppu-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Modal ===== */
+.modal-back{
+  position:fixed;inset:0;z-index:100;background:rgba(4,8,14,.7);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:22px;
+}
+.modal-back.on{display:flex;animation:screenIn .25s}
+.modal{
+  background:linear-gradient(180deg,#101B2B,var(--panel));border:1px solid var(--line2);border-radius:20px;
+  max-width:640px;width:100%;max-height:84vh;overflow-y:auto;padding:30px;position:relative;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);
+}
+.modal-x{
+  position:absolute;top:16px;right:16px;background:rgba(255,255,255,.05);border:1px solid var(--line2);
+  color:var(--dim);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:15px;transition:.2s;
+}
+.modal-x:hover{color:var(--text);border-color:var(--dim)}
+.modal-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px;padding-right:40px}
+.modal-head .mic{
+  width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:27px;flex-shrink:0;
+  background:var(--orange-soft);border:1px solid rgba(255,122,30,.4);
+}
+.modal-head h3{font-family:'Unbounded';font-weight:600;font-size:18px;line-height:1.35;overflow-wrap:break-word}
+.modal-head p{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-top:7px}
+.modal-body{color:var(--dim);font-size:15.5px;line-height:1.7;overflow-wrap:break-word}
+.modal-body b{color:var(--text)}
+.modal-body ul{list-style:none;display:grid;gap:8px;margin-top:14px}
+.modal-body li{padding-left:18px;position:relative;color:var(--text)}
+.modal-body li::before{content:'▸';position:absolute;left:0;color:var(--orange)}
+.modal-draft{
+  margin-top:20px;font-family:'JetBrains Mono';font-size:10.5px;color:var(--dim2);letter-spacing:.06em;
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+.dept:hover{border-color:var(--orange);transform:translateX(3px);cursor:pointer;transition:.2s}
+.rc-card{cursor:pointer}
+
+/* ===== Presentation click zones ===== */
+.pres-nav{display:none}
+body.pres-mode .pres-nav{display:block}
+.pres-zone{
+  position:fixed;top:62px;bottom:0;z-index:60;cursor:pointer;
+  display:flex;align-items:center;transition:.25s;
+}
+.pres-zone.left{left:0;width:22%;justify-content:flex-start;padding-left:16px}
+.pres-zone.right{right:0;width:38%;justify-content:flex-end;padding-right:16px}
+.pres-zone .chev{
+  font-size:34px;color:var(--dim2);opacity:0;transition:.25s;font-family:'Unbounded';
+  text-shadow:0 0 20px rgba(0,0,0,.8);
+}
+.pres-zone:hover .chev{opacity:.9;color:var(--orange)}
+.pres-counter{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:61;
+  font-family:'JetBrains Mono';font-size:11.5px;color:var(--dim);
+  background:rgba(14,24,38,.9);border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+  backdrop-filter:blur(6px);display:none;
+}
+body.pres-mode .pres-counter{display:block}
+
+/* fullscreen btn */
+.fsbtn{
+  background:none;border:1px solid var(--line2);border-radius:9px;color:var(--dim);cursor:pointer;
+  width:34px;height:32px;font-size:15px;line-height:1;flex-shrink:0;margin-left:8px;transition:.2s;
+}
+.fsbtn:hover{color:var(--text);border-color:var(--dim)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 20px;text-align:center;color:var(--dim2);font-family:'JetBrains Mono';font-size:11px;letter-spacing:.06em;position:relative;z-index:1}
+
+/* keyboard hint */
+.kbd-hint{position:fixed;bottom:16px;right:18px;z-index:40;font-family:'JetBrains Mono';font-size:10px;color:var(--dim2);background:rgba(14,24,38,.85);border:1px solid var(--line);border-radius:8px;padding:6px 10px;backdrop-filter:blur(6px)}
+.kbd-hint kbd{border:1px solid var(--line2);border-radius:4px;padding:1px 5px;margin:0 2px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:36px;min-height:0}
+  .g4,.g5{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .mog-wrap,.ods-wrap,.stage-wrap{grid-template-columns:1fr}
+  .mog-detail,.sev-panel{position:static}
+  .plan-track{grid-template-columns:repeat(2,1fr)}
+  .kbd-hint{display:none}
+}
+@media (max-width:600px){
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+  .plan-track{grid-template-columns:1fr}
+  .brand-name{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="brand-badge">101</div>
+    </div>
+    <nav id="nav"></nav>
+    <button class="presbtn" id="presBtn" onclick="togglePres()">▶</button>
+    <button class="fsbtn" id="fsBtn" onclick="toggleFS()" title="Fullscreen">⛶</button>
+    <div class="langsw">
+      <button id="btn-uk" class="on" onclick="setLang('uk')">UA</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-head">
+      <div class="mic" id="mIc">☰</div>
+      <div><h3 id="mT"></h3><p id="mS"></p></div>
+    </div>
+    <div class="modal-body" id="mB"></div>
+    <div class="modal-draft" id="mDraft"></div>
+  </div>
+</div>
+<div class="pres-nav">
+  <div class="pres-zone left" onclick="presPrev()"><span class="chev">‹</span></div>
+  <div class="pres-zone right" onclick="presNext()"><span class="chev">›</span></div>
+</div>
+<div class="pres-counter" id="presCounter"></div>
+<footer id="footer"></footer>
+<div class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> <span id="kbdTxt">розділи</span></div>
+
+<script>
+/* =============== i18n DATA =============== */
+const I = {
+uk:{
+  brand:"Управління в НС", brandSub:"", kbd:"розділи", pres:"Презентація", presStop:"Стоп",
+  nav:["Архітектура","ДЦУНС","Мережа","РЦУНС","МОГ","ОДС","ППУ","112","Ескалація","План"],
+  hero:{
+    eyebrow:"Інтерактивний тренінг · Модуль 1",
+    title:'Управління в <span class="hl">надзвичайних ситуаціях</span>',
+    lede:"Як побудована система реагування — від дзвінка заявника на 112 до роботи регіональної комісії. Клікайте на елементи схем, запускайте симуляції та дивіться, як усе працює разом.",
+    chips:[["17","відділів ДЦУНС","var(--orange)"],["126","осіб персоналу","var(--violet)"],["4","рівні мережі","var(--blue)"],["9","напрямів сил","var(--amber)"],["6","фахівців МОГ","var(--green)"],["1","єдиний номер · 112","var(--red)"]],
+    cta1:"Почати з системи", cta2:"Симуляція виклику 112",
+    tags:["ДЦУНС","РЦУНС","МОГ","ПОДІЯ"]
+  },
+  arch:{
+    eyebrow:"ДСНС України",
+    h:"Архітектура функціонування системи управління в надзвичайних ситуаціях",
+    lede:"Уся система — на одному екрані. Клікайте на будь-який блок: центр, органи координації, формування центрального підпорядкування чи оперативні угруповання — і розгортайте деталі.",
+    rootT:"ДЕРЖАВНИЙ ЦЕНТР УПРАВЛІННЯ В НАДЗВИЧАЙНИХ СИТУАЦІЯХ",
+    rootS:"17 відділів · 126 осіб персоналу · натисніть, щоб відкрити структуру",
+    orgH:"Органи взаємодії та координації системи ДСНС за напрямками",
+    arfH:"Аварійно-рятувальні формування центрального підпорядкування",
+    ogH:"Оперативне управління силами та засобами · Регіональні центри управління",
+    coordNote:"Територіальні органи ДСНС, які здійснюють загальну координацію та залучення сил і засобів всередині угруповання",
+    draftNote:"· чорновий опис · фінальний текст буде уточнено ·",
+    ogHint:"натисніть, щоб розгорнути області",
+    orgs:[
+      {t:"Український гідрометеорологічний центр",d:"Прогнози погоди, штормові попередження та гідрологічний моніторинг — дані для планування реагування в масштабах держави."},
+      {t:"Офіс CBRN (радіаційного та хімічного захисту)",d:"Координація радіаційного та хімічного захисту: оцінка загроз, методичний супровід підрозділів РХБЗ, взаємодія з міжнародними механізмами."},
+      {t:"Управління забезпечення цивільного захисту в органах державної влади",sub:"Верховна Рада · Кабінет Міністрів · Офіс Президента",d:"Забезпечує цивільний захист у вищих органах державної влади та зв'язок системи ДСНС з ними."},
+      {t:"Координаційний центр рятування у гірській місцевості",sub:"Львів",d:"Координує гірські пошуково-рятувальні роботи та підготовку гірських рятувальників."},
+      {t:"Координаційний центр рятування на воді",sub:"Одеса",d:"Координує водолазно-рятувальні роботи та безпеку на водних об'єктах."},
+      {t:"Головний координаційний авіаційний центр пошуку та рятування",d:"Авіаційний пошук і рятування: координація польотів, взаємодія з авіацією інших відомств."},
+      {t:"Офіс протимінної діяльності",d:"Координація протимінної діяльності: облік забруднених територій, пріоритезація розмінування, взаємодія з операторами ПМД."},
+      {t:"Центр зв'язку та управління",sub:"Переяслав",d:"Стійкий зв'язок системи ДСНС та загальнодержавна централізована система оповіщення цивільного захисту."},
+      {t:"Гірничо-рятувальний координаційний центр",sub:"Кривий Ріг",d:"Аварійно-рятувальні роботи на гірничих підприємствах та в підземних спорудах."},
+      {t:"Координаційний центр управління аварійно-рятувальними роботами",sub:"при ГМРЦ швидкого реагування",d:"Координує проведення аварійно-рятувальних робіт силами формувань центрального підпорядкування."}
+    ],
+    arf:[
+      {t:"Головний мобільний рятувальний центр швидкого реагування",spec:"СІГМА",d:"Спецпідрозділ «СІГМА» — спеціалізація: роботи з розмінування вибухонебезпечних предметів з радіоактивними складовими елементами."},
+      {t:"Мобільний рятувальний центр «Одеса»",d:"Мобільний рятувальний центр південного напрямку: сили швидкого реагування для масштабних подій."},
+      {t:"Мобільний рятувальний центр «Суми»",d:"Мобільний рятувальний центр північно-східного напрямку."},
+      {t:"Міжрегіональний центр гуманітарного розмінування",d:"Очищення територій від вибухонебезпечних предметів, гуманітарне розмінування деокупованих громад."},
+      {t:"Міжрегіональний центр швидкого реагування на водних об'єктах",spec:"СІГМА",d:"Спецпідрозділ «СІГМА» — спеціалізація: роботи з підводного розмінування, спеціальні операції під водою."},
+      {t:"Спеціальний авіаційний загін швидкого реагування",spec:"ДЕЛЬТА",d:"Спецпідрозділ «ДЕЛЬТА» — спеціалізація: роботи підвищеної складності, подвоєні вимоги фізичного навантаження, універсальні спеціальні операції."},
+      {t:"Мобільний рятувальний центр «Львів»",d:"Мобільний рятувальний центр західного напрямку."},
+      {t:"Мобільний рятувальний центр «Донецьк-Луганськ»",d:"Мобільний рятувальний центр східного напрямку."},
+      {t:"Мобільний центр швидкого реагування безпілотних систем",d:"Застосування БпЛА та роботизованих комплексів для розвідки, моніторингу й підтримки операцій."},
+      {t:"Логістичний центр швидкого реагування",d:"Логістичне забезпечення операцій: техніка, матеріальні засоби, резерви та ротації сил."}
+    ],
+    og:[
+      {t:"Київське оперативне угруповання",obl:["Київська область","м. Київ","Чернігівська область"]},
+      {t:"Центральне оперативне угруповання",obl:["Полтавська область","Черкаська область","Кіровоградська область","Вінницька область","Хмельницька область"]},
+      {t:"Східне оперативне угруповання",obl:["Харківська область","Сумська область","Дніпропетровська область","Донецька область","Запорізька область"]},
+      {t:"Південне оперативне угруповання",obl:["Одеська область","Миколаївська область","Херсонська область"]},
+      {t:"Західне оперативне угруповання",obl:["Львівська область","Закарпатська область","Івано-Франківська область","Чернівецька область"]},
+      {t:"Північне оперативне угруповання",obl:["Рівненська область","Волинська область","Тернопільська область","Житомирська область"]}
+    ]
+  },
+  dcuns:{
+    eyebrow:"Рівень 01 · Держава",
+    h:"Державний центр управління в надзвичайних ситуаціях",
+    lede:"ДЦУНС об'єднує чотири функціональні блоки — 17 відділів, 126 осіб персоналу. Розгорніть блок і натисніть на відділ, щоб відкрити його повний опис.",
+    open:"розгорнути відділи", close:"згорнути",
+    draftNote:"",
+    groups:[
+      {n:"01",t:"Підрозділи реагування",c:"var(--orange)",d:[
+        "Відділ швидкого реагування",
+        "Відділ координації спеціальних операцій"]},
+      {n:"02",t:"Аналітичні підрозділи",c:"var(--blue)",d:[
+        "Відділ з питань безпілотних та роботизованих систем, радіоелектронної розвідки і боротьби",
+        "Відділ гідрометеорології",
+        "Відділ оперативних чергових аналітично-інформаційної роботи з питань РХБЗ",
+        "Відділ логістичного забезпечення сил та засобів",
+        "Відділ оперативних чергових координації медичних сил",
+        "Відділ оперативних чергових з питань протимінної діяльності"]},
+      {n:"03",t:"Підрозділи управління інформацією",c:"var(--violet)",d:[
+        "Відділ оперативного інформування та координації",
+        "Відділ оперативного реагування на кіберінциденти",
+        "Відділ оперативного аналізу, прогнозування та управління інформацією",
+        "Відділ медіамоніторингу та комунікації"]},
+      {n:"04",t:"Підрозділи взаємодії та забезпечення",c:"var(--green)",d:[
+        "Відділ організації міжвідомчої взаємодії та адміністрування",
+        "Відділ міжнародного моніторингу та взаємодії з ERCC",
+        "Відділ оперативних чергових пункту управління КМУ",
+        "Відділ оперативних чергових ДСНС при пунктах управління складових сектору безпеки та оборони",
+        "Відділ оперативних чергових ДСНС при Ситуаційному центрі МВС"]}
+    ],
+    info:[
+      [
+        ["Функціонує в режимі цілодобового чергування та забезпечує безперервне управління силами цивільного захисту. Його ключовим завданням є збір, обробка, узагальнення та аналіз інформації щодо обстановки в районах виникнення надзвичайних ситуацій, пожеж і небезпечних подій. На основі цих даних відділ оперативно інформує керівництво ДСНС, вище керівництво держави та відповідні служби взаємодії про наявні або потенційні загрози.",
+         "Підрозділ відповідає за координацію дій Оперативно-рятувальної служби цивільного захисту в різних режимах функціонування, включаючи надзвичайний стан та особливий період. Фахівці відділу організовують оперативне залучення чергових сил і спеціалізованих аварійно-рятувальних формувань ДСНС до виконання завдань за призначенням, здійснюють контроль за їхньою готовністю, а також забезпечують прийом і передачу сигналів про терористичні загрози, швидке оповіщення підрозділів та інформаційну взаємодію із СБУ, Міноборони, Держприкордонслужбою та іншими суб'єктами боротьби з тероризмом."],
+        ["Функціонує у складі цілодобової чергової зміни ДЦУНС. Головним завданням є забезпечення безперебійного оперативного моніторингу, збору та верифікації інформації про виникнення пожеж, надзвичайних ситуацій та небезпечних подій. Особовий склад перебуває у постійній готовності до негайного виїзду безпосередньо в зону загрози або виникнення НС для проведення первинного аналізу обставин, оцінки масштабів і загроз, а також швидкої передачі перевірених даних до чергової зміни центру задля забезпечення безперервного управління.",
+         "Безпосередньо на місці події фахівці відділу (оперативні та старші оперативні чергові) взаємодіють із керівником робіт з ліквідації наслідків НС, місцевими штабами та органами влади, забезпечуючи координацію дій залучених рятувальних підрозділів. Крім того, вони готують прогнози розвитку ситуації, визначають потребу в додаткових ресурсах, супроводжують логістику переміщення міжобласних сил ДСНС, ведуть оперативний облік залучених засобів та надають практичну методичну допомогу підрозділам на місцях."],
+        ["Функціонує як вузькопрофільний центр управління найскладнішими рятувальними місіями, які вимагають специфічних навичок, допусків та спеціального спорядження. Головним завданням підрозділу є забезпечення швидкої, скоординованої та безпечної роботи спеціалізованих формувань ДСНС — гірських пошуково-рятувальних загонів, водолазних частин та воєнізованих гірничорятувальних підрозділів. Фахівці відділу ведуть точний облік наявних вузькопрофільних спеціалістів (альпіністів, водолазів, кінологів) та спецтехніки, щоб оперативно направляти їх у зони підвищеного ризику.",
+         "На практиці відділ безпосередньо координує пошук зниклих туристів, евакуацію людей з-під снігових лавин чи важкодоступної гірської місцевості, зокрема із залученням аеромедичної евакуації. Також підрозділ керує операціями на воді (порятунок на кризі, ліквідація наслідків повеней, підводні пошукові роботи) та координує дії під час масштабних аварій на шахтах і рудниках, організовуючи логістику та ротацію рятувальників під час тривалих спецоперацій."],
+        ["Забезпечує безперебійне цілодобове чергування та виконання заходів щодо загальнодержавного оповіщення в межах Єдиної державної системи цивільного захисту України. Робота підрозділу організовується на базі заглибленого пункту управління на Об'єкті Кабінету Міністрів України, де фахівці у складі чергових змін координують дії та здійснюють оповіщення центральних органів виконавчої влади, місцевих держадміністрацій та територіальних органів ДСНС.",
+         "Основні функції: негайне інформування керівництва ДСНС та загальнодержавне оповіщення через автоматизовані системи у разі виникнення НС (зокрема воєнного характеру) або загроз на гідротехнічних спорудах; інформаційна взаємодія зі Штабом АТЦ при СБУ, МВС та НПУ; постійний моніторинг цілісності та робочого стану систем оповіщення («ГАБАРДИН», «ЗАСЦО») і технічні перевірки готовності; організація діловодства та робота з матеріальними носіями секретної інформації. Чергові також готують звітні матеріали для керівництва та контролюють дотримання режиму секретності на об'єкті."],
+        ["Відділ виконує критично важливу функцію координації в умовах воєнного стану, забезпечуючи безперебійне цілодобове чергування своїх фахівців безпосередньо на пунктах управління органів військового управління — у Генеральному штабі ЗСУ, Командуванні Сухопутних військ, Командуванні об'єднаних сил ЗСУ, Командуванні Сил ТрО тощо. Головне завдання — підтримання безперервної взаємодії та обміну оперативною інформацією між ДСНС і Силами оборони України задля захисту населення в умовах збройної агресії рф.",
+         "Оперативні чергові постійно узагальнюють дані про виникнення надзвичайних ситуацій і пожеж, детально фіксуючи наслідки ворожих повітряних атак: результати збиття, влучання чи падіння уламків. Вони регулярно (о 05:00, 07:00 та 17:00) доповідають військовому командуванню про хід аварійно-рятувальних робіт, проведення гуманітарного розмінування на деокупованих територіях та загальне залучення сил ДСНС, беруть участь у підготовці наказів щодо залучення рятувальників до оборонних завдань і відповідають за доведення сигналів цивільного оповіщення до системи військових пунктів управління."],
+        ["Здійснює цілодобове чергування безпосередньо у Ситуаційному центрі Міністерства внутрішніх справ України. Головне завдання — забезпечення безперервної координації дій та швидкого обміну оперативною, відео-, аудіовізуальною та геопросторовою інформацією між ДСНС та всіма суб'єктами системи МВС (Національною поліцією, Національною гвардією та Держприкордонслужбою). Це дозволяє підрозділам оперативно реагувати на загрози життю людей, пожежі та масштабні надзвичайні ситуації.",
+         "Фахівці відділу ведуть посилений моніторинг безпекового середовища та стану об'єктів критичної інфраструктури, фіксуючи порушення електро-, тепло-, газо- та водопостачання, наслідки масованих обстрілів енергетики та хід відновлювальних робіт. Упродовж доби оперативні чергові формують для керівництва МВС аналітичні зведення, довідки (зокрема щодо блекаутів) та бази даних про пожежі в екосистемах, події на воді, розмінування та роботу пунктів незламності. У разі різкого ускладнення обстановки відділ організовує залучення додаткових сил ДСНС для посилення роботи Ситуаційного центру."]
+      ],
+      [
+        ["Здійснює цілодобове чергування для безперервного моніторингу й аналізу впливу небезпечних і стихійних погодних явищ, а також хімічного та радіаційного забруднення навколишнього природного середовища — атмосферного повітря, поверхневих вод та ґрунтів. Головна мета підрозділу — забезпечити оперативні підрозділи та керівництво своєчасною і достовірною інформацією про погодні загрози, щоб підвищити ефективність управлінських рішень та розрахувати необхідну кількість сил і засобів для реагування.",
+         "У повсякденній діяльності фахівці відділу постійно взаємодіють з Українським гідрометеорологічним центром ДСНС, Гідрометеорологічним центром Чорного та Азовського морів і Дунайською гідрометеорологічною обсерваторією. На основі отриманих даних вони визначають потенційно небезпечні зони, беруть участь у розробленні сценаріїв реагування на природні загрози, готують щоденні оперативні довідки та забезпечують постійну гідрометеорологічну підтримку підрозділів ДСНС під час ліквідації наслідків НС, гасіння пожеж та проведення рятувальних робіт."],
+        ["Функціонує в режимі цілодобового чергування та відповідає за безперервний збір, обробку, узагальнення та верифікацію даних про загрозу або виникнення надзвичайних ситуацій і небезпечних подій. Головною метою підрозділу є глибока оцінка оперативної обстановки, аналіз природних і техногенних чинників, а також розробка прогнозів щодо динаміки розвитку ситуації, щоб забезпечити чергову зміну ДЦУНС даними для прийняття ефективних управлінських рішень.",
+         "Особливістю відділу є активне використання та розробка інформаційних технологій. Фахівці створюють, супроводжують та вдосконалюють спеціалізовані вебпрограмні системи, додатки та автоматизовані математично-прогнозувальні комплекси. За допомогою цих ІТ-інструментів вони моделюють сценарії розвитку НС, розраховують необхідну кількість сил і засобів для ліквідації наслідків та формують алгоритми реагування. Крім того, відділ здійснює методичне керівництво та надає практичну допомогу регіональним центрам управління ДСНС щодо організації інформаційно-аналітичної роботи."],
+        ["Працює у цілодобовому режимі та відповідає за збір, обробку й аналіз інформації про наслідки ворожих повітряних атак, а також за координацію усіх заходів із протимінної діяльності. Фахівці підрозділу забезпечують безперервну взаємодію з черговою зміною ДЦУНС, Ситуаційним центром МВС та регіональними центрами управління ДСНС. Для оперативного моніторингу обстановки вони вносять дані до інформаційно-аналітичної системи «СОТА» та здійснюють постійний нагляд за повітряною обстановкою за допомогою системи «ВІРАЖ».",
+         "Щоденно відділ збирає та узагальнює інформацію про результати роботи піротехнічних підрозділів, формуючи на її основі звітні матеріали для керівництва ДСНС, Збройних Сил України та МВС. Важливою частиною діяльності є облік робіт зі спеціалізованого розмінування (механізованого, кінологічного та розмінування акваторій), контроль за плануванням заходів у системі IMSMA Core, а також збір даних про нещасні випадки з вибухонебезпечними предметами серед населення і рятувальників, у тому числі фіксація виявлення боєприпасів, заборонених міжнародним правом."],
+        ["Функціонує в режимі цілодобового чергування та відповідає за безперервний аналіз інформаційного простору щодо діяльності ДСНС та сфери цивільного захисту загалом. Фахівці здійснюють системний моніторинг традиційних медіа та соціальних платформ (Facebook, Telegram, YouTube) для виявлення повідомлень про надзвичайні ситуації, а також для оперативного відстеження фейків, маніпуляцій та дезінформації. Окрім національного інфопростору, відділ системно моніторить ресурси країни-агресора та світові медіа — для пошуку інновацій і передового досвіду в пожежно-рятувальній справі.",
+         "На основі зібраної інформації підрозділ оцінює інформаційні та репутаційні ризики, готує аналітичні довідки, зведення та розробляє проєкти офіційних спростувань і роз'яснень для нейтралізації негативного впливу. Під час масштабних НС відділ забезпечує підтримку кризової комунікації, опрацьовує запити журналістів та, за погодженням з Управлінням комунікації, готує офіційні коментарі. Також фахівці розробляють рекомендації для населення щодо правильних дій у разі загрози та впроваджують інформаційні заходи для підвищення довіри до ДСНС."],
+        ["Здійснює цілодобове чергування та забезпечує безперервну співпрацю ДСНС із міжнародними партнерами. Головним завданням підрозділу є моніторинг європейських та глобальних інформаційних систем відстеження надзвичайних ситуацій (GDACS, GWIS, EFFIS тощо) та безпосередня взаємодія з Координаційним центром реагування на НС Європейського Союзу (ERCC), що включає активацію Механізму цивільного захисту ЄС, опрацювання запитів про допомогу та координацію гуманітарних місій. Відділ підтримує постійний зв'язок із координаційними центрами НАТО, МАГАТЕ та МЗС України.",
+         "Особливістю роботи відділу є потужна комунікаційна та представницька функція. Фахівці реагують на звернення англомовних громадян, забезпечують переклад електронної кореспонденції та інформаційних матеріалів для сайту ДСНС, здійснюють мовний супровід міжнародних заходів. Вони офіційно представляють Україну в Механізмі цивільного захисту ЄС (у тому числі шляхом відряджень до офісу ERCC у Брюсселі), беруть участь у міжнародних навчаннях і робочих групах та супроводжують пошуково-рятувальні й гуманітарні операції із залученням українських рятувальників за кордоном."]
+      ],
+      [
+        ["Здійснює цілодобове чергування для безперервного моніторингу подій інформаційної безпеки, виявлення загроз та первинного аналізу кіберінцидентів у локальній мережі ДСНС. Фахівці підрозділу забезпечують комплексний захист інформаційних ресурсів, внутрішньої мережі та зовнішніх каналів зв'язку, використовуючи сучасні інструменти, зокрема SIEM-систему ArcSight, фаєрволи Cisco Fire Power та Web Application Firewall на базі Cloudflare. У разі виявлення атак відділ оперативно класифікує інцидент, ізолює скомпрометовані пристрої, локалізує загрозу та мінімізує її вплив на систему.",
+         "Окрім захисту та реагування, відділ суворо контролює доступ до відомчої мережі, керує підключеннями через захищені VPN-канали, відстежує дії користувачів та стежить за працездатністю серверів і мережевого обладнання. Важливою складовою є постійна взаємодія з ключовими національними суб'єктами кібербезпеки (СБУ, CERT-UA, НКЦК РНБО, Держспецзв'язку) та міжнародними командами (Google Mandiant, Unit 42) для обміну інформацією про загрози та спільних розслідувань. Підрозділ також організовує навчання з кібергігієни для працівників ДСНС та бере участь у міжнародних проєктах і змаганнях з кібербезпеки."],
+        ["Функціонує в цілодобовому режимі та відповідає за моніторинг, збір і аналіз даних щодо застосування робототехніки та безпілотників у системі ДСНС. Фахівці здійснюють постійний контроль за наявними засобами радіоелектронної розвідки та боротьби, а також оцінюють оперативні потреби в залученні безпілотних систем для ефективної ліквідації наслідків НС. За необхідності працівники відділу безпосередньо виїжджають у зону виникнення НС, де самостійно застосовують безпілотні авіаційні комплекси для розвідки, оцінки загроз та верифікації оперативної інформації на місці події.",
+         "Окрім практичного застосування техніки, підрозділ забезпечує безперервний інформаційно-аналітичний супровід: щоденно збирає звіти від територіальних підрозділів, відслідковує їхню роботу через систему ситуаційної обізнаності та контролює проведення ротацій екіпажів і особового складу, що працює з робототехнікою. Фахівці надають практичну та методичну допомогу підрозділам ДСНС, беруть участь у спеціальних командно-штабних навчаннях і перевірках готовності безпілотних та роботизованих систем до дій за призначенням."]
+      ],
+      [
+        ["Відповідає за налагодження та безперебійну координацію інформаційного обміну між ДЦУНС, центральними органами виконавчої влади, службами цивільного захисту та іншими суб'єктами реагування. Фахівці готують необхідну документацію для співпраці, розробляють і вдосконалюють алгоритми взаємоінформування, а також підтримують в актуальному стані бази даних контактних осіб і каналів зв'язку органів влади та стратегічних підприємств. Відділ забезпечує взаємодію зі СБУ, Міноборони, Держприкордонслужбою та Управлінням державної охорони, зокрема в рамках антитерористичної діяльності.",
+         "Важливою складовою роботи є адміністративно-аналітична функція. Підрозділ організовує службовий документообіг ДЦУНС, працює з таємними документами та контролює дотримання строків виконання доручень керівництва і рішень колегій ДСНС. Після ліквідації надзвичайних ситуацій фахівці аналізують дії залучених служб, виявляють системні проблеми у комунікації та ініціюють зміни до інструкцій, щоб усунути недоліки у міжвідомчій взаємодії на майбутнє."],
+        ["Відповідає за організацію та безперервний логістичний супровід підрозділів Оперативно-рятувальної служби цивільного захисту під час ліквідації наслідків надзвичайних ситуацій та небезпечних подій. Ключовими завданнями є оперативний контроль за міжобласним переміщенням і передислокацією сил і засобів, а також ведення точного оперативного обліку всіх наявних та залучених до ліквідації НС ресурсів, незалежно від їхньої відомчої належності.",
+         "Окрім практичного контролю, відділ виконує важливу аналітичну та координаційну функцію: збирає дані про стан забезпечення, аналізує логістичні ризики та готує для керівництва ДСНС обґрунтовані пропозиції щодо залучення додаткових ресурсів, перерозподілу підрозділів чи оптимізації логістики залежно від розвитку оперативної обстановки. Відділ також забезпечує логістичну та інформаційну взаємодію з іншими органами сектору безпеки і оборони України — СБУ, Міноборони та Держприкордонслужбою, у тому числі під час антитерористичних заходів."],
+        ["Функціонує в режимі цілодобового чергування та відповідає за безперервний збір, аналіз і обробку інформації щодо загроз або виникнення надзвичайних ситуацій, пов'язаних із радіаційними аваріями, викидом небезпечних хімічних речовин та можливим застосуванням зброї масового знищення. Фахівці забезпечують інформаційно-аналітичний супровід ліквідації наслідків таких подій та постійну взаємодію з черговими службами МВС, Командуванням Сил підтримки ЗСУ, СБУ та Національною гвардією України.",
+         "Відділ активно використовує спеціалізовані цифрові інструменти: вносить дані до дашборду CBRN, моніторить повітряну обстановку через систему «ВІРАЖ» та застосовує програмне забезпечення AVID для візуалізації в реальному часі радіаційної обстановки і місць виявлення джерел іонізуючого випромінювання. Чергові здійснюють прогнозування розвитку хімічних аварій за спеціальними методиками та ведуть точний облік залучення підрозділів РХБ захисту до спеціальних робіт."],
+        ["Здійснює цілодобове чергування та відповідає за безперервний збір, оброблення й аналіз інформації щодо функціонування медичних сил та засобів у системі цивільного захисту під час НС або загрози їх виникнення. Головним завданням є координація дій медичних підрозділів, залучених до реагування, у тісній взаємодії із закладами охорони здоров'я, екстреними медичними службами та іншими медичними формуваннями. Для контролю обстановки фахівці здійснюють постійний моніторинг систем «СОТА» та геоінформаційної системи про повітряну обстановку «ВІРАЖ».",
+         "Під час ліквідації наслідків кризових подій відділ забезпечує безперервний обмін життєво важливою інформацією між ДЦУНС, територіальними органами управління та лікарнями: уточнює кількість і стан постраждалих, спроможність лікарень приймати потерпілих, а також визначає потребу в додаткових силах чи медичній евакуації. Узагальнена інформація щоденно формується у звітні матеріали для керівництва ДСНС, МВС, Збройних Сил України та інших служб."]
+      ]
+    ]
+  },
+  rcuns:{
+    eyebrow:"Рівень 02 · Регіон",
+    h:"Структура регіональних центрів управління в НС",
+    lede:"П'ять підрозділів РЦУНС закривають повний цикл управління гарнізоном: від прийняття виклику до аналітики. Натисніть на картку, щоб відкрити опис підрозділу.",
+    cards:[
+      {ic:"🧭",t:"Відділ оперативного інформування та координації",d:["Цілодобове оперативне управління силами гарнізону","Збір, аналіз та доведення оперативної інформації","Координація підрозділів та інформування керівництва","Контроль готовності сил цивільного захисту"]},
+      {ic:"🚒",t:"Відділ швидкого реагування",d:["Цілодобовий моніторинг оперативної обстановки","Оперативне управління безпосередньо з місця події","Координація органів управління та сил ЦЗ"]},
+      {ic:"📊",t:"Відділ оперативного аналізу, прогнозування та управління інформацією",d:["Моніторинг, аналіз та прогнозування обстановки","Інформаційно-аналітичні матеріали для рішень","Удосконалення інформаційно-аналітичних систем"]},
+      {ic:"🎧",t:"Відділ оперативно-диспетчерської служби",d:["Цілодобове приймання повідомлень про НС і пожежі","Своєчасне направлення сил та засобів","Координація диспетчерських служб гарнізону"]},
+      {ic:"🤝",t:"Сектор організації міжвідомчої взаємодії та адміністрування",d:["Міжвідомча взаємодія та взаємоінформування","Нормативні та організаційно-розпорядчі документи","Діловодство та контроль виконання рішень"]}
+    ],
+    info:[
+      "Відділ забезпечує цілодобове оперативне управління силами та засобами гарнізону, організовує збір, оброблення, аналіз і доведення оперативної інформації про надзвичайні ситуації, пожежі та небезпечні події, координує дії підрозділів під час реагування на них, здійснює оперативне інформування керівництва та взаємодію з органами влади й іншими службами, а також контролює готовність сил цивільного захисту до виконання завдань за призначенням.",
+      "Відділ забезпечує цілодобовий моніторинг і аналіз оперативної обстановки, здійснює оперативне управління та координацію дій органів управління і сил цивільного захисту під час реагування на пожежі, надзвичайні ситуації та небезпечні події безпосередньо з місця їх виникнення.",
+      "Відділ забезпечує цілодобовий моніторинг, збір, оброблення, аналіз та прогнозування розвитку оперативної обстановки, підготовку інформаційно-аналітичних матеріалів і пропозицій для прийняття управлінських рішень під час реагування на пожежі, надзвичайні ситуації та небезпечні події, а також бере участь в удосконаленні інформаційно-аналітичних систем, аналізі дій сил цивільного захисту та організації діяльності РЦУНС.",
+      "Відділ забезпечує цілодобове приймання та опрацювання повідомлень про пожежі, надзвичайні ситуації і небезпечні події, своєчасне направлення сил і засобів до місця виклику, координацію діяльності оперативно-диспетчерських служб гарнізону та взаємодію з іншими оперативними службами.",
+      "Сектор забезпечує організацію міжвідомчої взаємодії та взаємоінформування, розроблення й удосконалення нормативних і організаційно-розпорядчих документів, планування діяльності РЦУНС, ведення службового діловодства та контроль виконання документів, доручень і прийнятих управлінських рішень."
+    ]
+  },
+  mog:{
+    eyebrow:"Рівень 03 · Місце події",
+    h:"Мобільно-оперативна група",
+    lede:"МОГ — команда фахівців, що розгортається на місці події. Натисніть на роль, щоб побачити, звідки вона комплектується.",
+    core:"МОГ",
+    lvl:"Формується на рівні Головного управління ДСНС (область)",
+    detTitle:"Оберіть фахівця",
+    detEmpty:"Клікніть на будь-яку роль на орбіті — тут з'явиться опис і джерела комплектування.",
+    srcLabel:"Комплектується з:",
+    roles:[
+      {ic:"🛡️",t:"Офіцер-рятувальник громади",desc:"Зв'язок із громадою на місці події, перша точка координації для населення.",src:["Районне управління","Головне управління","Департамент"]},
+      {ic:"📦",t:"Фахівець ресурсів та логістики",desc:"Забезпечення сил і засобів: техніка, паливо, матеріали, ротації.",src:["Районне управління","Головне управління","Департамент"]},
+      {ic:"📣",t:"Фахівець комунікації",desc:"Публічний супровід події, робота з медіа та інформування населення.",src:["Головне управління","Департамент"]},
+      {ic:"⚡",t:"Фахівець реагування",desc:"Оперативне управління діями підрозділів безпосередньо на місці.",src:["Управління реагування","Департамент реагування"]},
+      {ic:"🏠",t:"Фахівець цивільного захисту",desc:"Захист населення: евакуація, укриття, життєзабезпечення.",src:["Головне управління","Департамент"]},
+      {ic:"📡",t:"Фахівець зв'язку",desc:"Стійкий зв'язок штабу з підрозділами та центрами управління.",src:["Районне управління","Головне управління","Департамент"]}
+    ]
+  },
+  ods:{
+    eyebrow:"Потік виклику",
+    h:"Структура оперативно-диспетчерської служби",
+    lede:"Шлях події: від дзвінка заявника до координації РЦУНС. Запустіть симуляцію — сигнал пройде всім ланцюгом.",
+    sim:"▶ Запустити симуляцію", reset:"Скинути",
+    stIdle:"ОЧІКУВАННЯ ВИКЛИКУ", stRun:"ВИКЛИК В ОБРОБЦІ", stDone:"ПОДІЯ ПІД КОНТРОЛЕМ",
+    chain:[
+      {ic:"📞",t:"Заявник",s:"Телефонує на 101 або 112"},
+      {ic:"🎧",t:"Диспетчер / Оператор",s:"Приймає виклик · направляє підрозділи · координує їх діяльність"},
+      {ic:"🚨",t:"Черговий",s:"Направляє караул · взаємодіє із службами · супроводжує подію"},
+      {ic:"🚁",t:"МОГ + ВШР",s:"Приймає управління на місці · формує штаб · забезпечує планування"},
+      {ic:"🗼",t:"РЦУНС (базовий)",s:"Загальна координація підрозділів · прогноз розвитку · впровадження планування"}
+    ],
+    scenH:"Варіанти надходження виклику",
+    scenLede:"Виклик може зайти в систему на будь-якому рівні — на РЦУНС, на ВОЗ або одразу черговому підрозділу. Оберіть сценарій і подивіться, як рухаються виклик, сили та інформація.",
+    legend:[["Виклик","var(--orange)"],["Направлення сил","var(--blue)"],["Інформування","var(--green)"]],
+    lvls:["ОБЛАСТЬ","РАЙОН","ПІДРОЗДІЛ"],
+    nds:{caller:"ЗАЯВНИК",callerS:"101 · 112 · особисто в підрозділ",rc:"РЦУНС",rcS:"Диспетчер · область",voz:"ВОЗ",vozS:"Оператор · район",du:"ЧЕРГОВИЙ",duS:"Підрозділ",tech:"КАРАУЛ",techS:"Техніка виїжджає"},
+    scenHint:"Оберіть сценарій вище — анімація покаже рух виклику, сил та інформації.",
+    scen:[
+      {btn:"📞 На РЦУНС",t:"Виклик надійшов на РЦУНС (диспетчер)",steps:[
+        "Заявник телефонує — виклик приймає диспетчер РЦУНС.",
+        "Диспетчер направляє найближчі підрозділи — техніка виїжджає.",
+        "Інформація передається на ВОЗ та черговому підрозділу для супроводу.",
+        "РЦУНС координує подію та за потреби дозалучає сили."]},
+      {btn:"📞 На ВОЗ",t:"Виклик надійшов на ВОЗ (оператор)",steps:[
+        "Заявник телефонує — виклик приймає оператор ВОЗ (район).",
+        "Оператор через чергового підрозділу направляє караул — техніка виїжджає.",
+        "Інформація доповідається на РЦУНС — подія стає на облік області.",
+        "ВОЗ координує підрозділи та міжвідомчу взаємодію в районі."]},
+      {btn:"🚶 До чергового",t:"Звернення безпосередньо до чергового підрозділу",steps:[
+        "Заявник телефонує або особисто прибуває в підрозділ і повідомляє чергового про подію.",
+        "Черговий приймає звернення та негайно передає інформацію на ВОЗ.",
+        "ВОЗ направляє техніку та підрозділи на місце події.",
+        "ВОЗ доповідає на РЦУНС — супровід події ведеться всіма рівнями."]}
+    ],
+    facts:[["24/7","цілодобове чергування"],["101 · 112","канали прийому викликів"],["3","рівні диспетчеризації"],["1","єдина картина події"]],
+    algoH:"Алгоритм обробки виклику в ОДС",
+    algoLede:"Кожен виклик проходить п'ять кроків — від першого гудка до передачі під контроль керівника гасіння / робіт.",
+    algo:[
+      {ic:"📥",t:"Прийом виклику",d:"Диспетчер приймає дзвінок 101/112, встановлює адресу, характер події та наявність постраждалих."},
+      {ic:"🏷️",t:"Класифікація події",d:"Визначення типу та рангу події — від цього залежить склад сил першого направлення."},
+      {ic:"🚒",t:"Направлення сил",d:"Висилання найближчих підрозділів за розкладом виїзду, інформування чергового."},
+      {ic:"🔄",t:"Координація",d:"Дозалучення підрозділів, міжвідомча взаємодія: поліція, медики, комунальні служби."},
+      {ic:"📝",t:"Супроводження та звіт",d:"Ведення хронології події, доповіді керівництву, фіксація в оперативній документації."}
+    ],
+    rolesH:"Три рівні диспетчеризації",
+    roles:[
+      {lv:"РЦУНС · ОБЛАСТЬ",c:"var(--orange)",t:"Диспетчер",d:["Комунікація на рівні області","Направлення та координація підрозділів","Міжвідомча взаємодія"]},
+      {lv:"ВОЗ · РАЙОН",c:"var(--blue)",t:"Оператор",d:["Комунікація на рівні району","Направлення та координація підрозділів","Міжвідомча взаємодія"]},
+      {lv:"ПІДРОЗДІЛ",c:"var(--green)",t:"Черговий",d:["Координація караулу","Міжвідомча взаємодія"]}
+    ]
+  },
+  ppu:{
+    eyebrow:"Штаб на колесах",
+    h:"Пересувний пункт управління (ППУ)",
+    lede:"ППУ — це мобільний штаб на базі транспортного засобу, який виїжджає безпосередньо на місце надзвичайної ситуації чи масштабної пожежі. За лічені хвилини він розгортається в повноцінний пункт управління: зв'язок, координація, робочі групи, штаб керівника гасіння пожежі — все працює автономно просто в полі. Натисніть «Розгорнути» — і подивіться, як це відбувається.",
+    deploy:"▶ Розгорнути ППУ", pack:"Згорнути",
+    phases:["Прибуття на місце події","Підйом щогл зв'язку та освітлення","Starlink, ретранслятор і мережа в ефірі","БпЛА в повітрі — розвідка","Штаб розгорнуто · управління працює"],
+    stats:[["12","ППУ в системі ДСНС"],["6–22","робочих місць у кожному"],["24/7","автономна робота"],["100%","із супутниковим зв'язком"]],
+    capH:"Що забезпечує ППУ на місці події",
+    caps:[
+      {ic:"📡",t:"Зв'язок",d:"Цифровий радіозв'язок DMR та TETRA, ретранслятори з покриттям до 30–50 км, автомобільні та портативні радіостанції, авіаційний і морський діапазони, КХ-зв'язок — стійкий канал з усіма підрозділами та центрами управління.",eq:["Ретранслятори Motorola SLR5500/8000","Радіостанції DM4601e · DP4801e · TETRA MTP6650","Авіаційний та морський діапазони ICOM","Радіорелейні станції СРШ-5000","GSM-підсилювачі мобільного зв'язку"]},
+      {ic:"🖥️",t:"Штаб та управління",d:"Обладнані робочі місця для штабу керівника гасіння пожежі / керівника робіт з ліквідації НС, оперативних і робочих груп: комп'ютери, доступ до відомчих систем, документообіг, картографування — повноцінний пункт управління просто на місці події.",eq:["6–22 автоматизованих робочих місця","Ноутбуки та моноблоки з відомчим ПЗ","БФП для друку та сканування документів","Інтерактивні панелі та планшети","Захищений доступ до систем ДСНС"]},
+      {ic:"🎥",t:"Моніторинг та відео",d:"Роботизовані PTZ-камери на щоглах з круговим оглядом 360°, трансляція з місця події в реальному часі, метеостанція та дозиметричний контроль — повна картина обстановки для штабу і центрів управління.",eq:["Поворотні камери 360° на щоглах 10–12 м","Відеореєстратори та монітори спостереження","Метеостанції Bresser 7-в-1","Дозиметри-радіометри та інформаційні табло","Зовнішні LED-екрани для виведення інформації"]},
+      {ic:"🛰️",t:"Інтернет та мережа",d:"Супутниковий термінал Starlink у кожному ППУ, 4G/LTE-маршрутизатори з резервуванням каналів, захищені VPN-тунелі до відомчої мережі, мережеві екрани — інтернет і доступ до систем ДСНС у будь-якій точці.",eq:["Супутникові комплекти Starlink","4G/LTE маршрутизатори Teltonika · MikroTik","Мережеві екрани FortiGate · Cisco","Сервери телефонії та віртуалізації","Wi-Fi мережа для робочих груп"]},
+      {ic:"📹",t:"Відеоконференцзв'язок",d:"Термінали ВКЗ Cisco Webex, IP-відеотелефони, конференц-системи — штаб на місці події бере участь у нарадах з ДЦУНС, РЦУНС та керівництвом держави в режимі реального часу, з трансляцією відео з БпЛА.",eq:["Термінали Cisco Webex Board / Room Kit","IP-відеотелефони Cisco 8845/8865","Конференц-камери Logitech","Трансляція відео з квадрокоптера в наради","Саундбари та мікрофонні системи"]},
+      {ic:"🔋",t:"Автономність",d:"Дизель-генератори до 33 кВт, системи гарантованого живлення та ДБЖ, освітлювальні щогли — ППУ працює цілодобово без зовнішніх мереж: живлення, світло, клімат і побут для особового складу.",eq:["Дизель-генератори 6–33 кВт","ДБЖ APC · Victron · EcoFlow","Освітлювальні щогли та прожектори","Кондиціонери та автономні опалювачі","Побутовий відсік для особового складу"]},
+      {ic:"🚁",t:"Аеророзвідка",d:"Штатні БпЛА (DJI Matrice 30T, Autel EVO Max 4T та інші) з тепловізорами: розвідка зони НС, оцінка масштабів, пошук людей, трансляція картинки в штаб і центри управління, виявлення небажаних дронів.",eq:["БпЛА DJI Matrice 30T/300 · Autel EVO Max 4T","Тепловізійні камери для нічної роботи","Радіус дії до 15–20 км","Системи виявлення дронів (DDSR)","Пряма трансляція в штаб та ВКЗ"]},
+      {ic:"📢",t:"Оповіщення",d:"Гучномовці та ручні рупори для оповіщення особового складу і населення в зоні події, зовнішні світлодіодні табло, сигнальні гучномовні установки — інформація доходить до кожного.",eq:["Ручні рупорні гучномовці","Зовнішні LED-табло","СГУ для пріоритету руху колони","Табло радіаційного фону","Дублювання інформації назовні ППУ"]}
+    ],
+    fleetH:"Парк ППУ в системі ДСНС",
+    fleetLede:"12 пересувних пунктів управління по всій країні — від апарату ДСНС до головних управлінь в областях. Натисніть на картку, щоб побачити деталі.",
+    seats:"робочих місць",
+    fleet:[
+      {org:"Центр зв'язку та управління (Переяслав)",veh:"Ford Trucks 1842T · напівпричіп змінного об'єму",seats:22,d:"Флагманський ППУ апарату ДСНС: базова станція TETRA, мобільна LTE-інфраструктура, сервери ВКЗ Cisco на 96 учасників, супутникова система САНСА, генератор 33 кВт. Розгортає повноцінний захищений вузол зв'язку будь-де в державі."},
+      {org:"Управління забезпечення ОРС ЦЗ",veh:"Astra HD9 64.42 · змінний об'єм",seats:11,d:"ППУ-М апарату ДСНС на повнопривідному шасі: ретранслятори SLR5500, КХ-радіостанція Vertex, 7 ноутбуків, Starlink, БпЛА Matrice 30T. Активно працює на ліквідації наслідків ракетних уражень у Києві та області."},
+      {org:"ГУ ДСНС у Львівській області",veh:"Ford Trucks 1842T · напівпричіп",seats:22,d:"Великий ППУ західного напрямку: радіостанції всіх діапазонів (включно з авіаційним та морським), відеотермінал Webex Board Pro 55, сервер PowerEdge R750, LED-відеостіна, захищений периметр з 5 камер."},
+      {org:"ГУ ДСНС у Чернігівській області",veh:"Mercedes-Benz Atego 1224",seats:9,d:"Радіостанції авіаційного діапазону ICOM, 10 портативних Motorola R7, роботизована камера з дальністю розпізнавання до 1,7 км. Працював на ліквідації наслідків ударів у Шостці та Київській області."},
+      {org:"ГУ ДСНС у Черкаській області",veh:"Mercedes-Benz 1224",seats:8,d:"Ретранслятор SLR8000, авіаційні радіостанції ICOM, міні-ПК для ВКЗ. Залучався до ліквідації наслідків обстрілів у Києві. Наразі проходить переобладнання та реєстрацію."},
+      {org:"ГУ ДСНС в Івано-Франківській області",veh:"Renault K HD009 · змінний об'єм",seats:11,d:"Радіорелейні станції СРШ-5000, ретранслятори VHF+UHF, 16 портативних радіостанцій, відеотермінал Cisco Room Bar, квадрокоптер Matrice 30T з тепловізором. Виїжджав на пошуково-рятувальні роботи та розбір завалів у Тернополі."},
+      {org:"ГУ ДСНС у Рівненській області",veh:"Mercedes-Benz Atego 1224",seats:9,d:"Понад 18 навчань та реальні залучення: гасіння після влучання на ПС-330 у Рівному. Дозиметри ТЕРРА П+, комплекти захисту від CBRN-загроз, БпЛА Autel EVO Max 4T, система виявлення дронів DDSR V3."},
+      {org:"ГУ ДСНС у Полтавській області",veh:"Mercedes-Benz Atego 1224 (2017)",seats:6,d:"Найбільш бойовий ППУ 2026 року: 9 залучень на ліквідацію пожеж після ворожих обстрілів — нафтобази, УКПН «Укрнафти», промзони Полтави та Кременчука. Starlink, БпЛА Mavic 3, метеостанція."},
+      {org:"ГУ ДСНС у Сумській області",veh:"Mercedes-Benz (2007)",seats:7,d:"ППУ прикордонного напрямку: автомобільна радіостанція DM4601e, GSM-підсилювач, ВКЗ Logitech, Starlink, освітлювальна щогла FoxFury, генератор Fischer Panda 15,3 кВт."},
+      {org:"ГУ ДСНС у Харківській області",veh:"Mercedes-Benz Atego 1224",seats:7,d:"Посилена комплектація моніторингу: роботизована камера WizSense 360°, дві керовані ІР-камери, станція супутникового зв'язку, серверні системні блоки, інформаційне табло радіаційного фону, БпЛА Autel EVO 2 Dual з тепловізором."},
+      {org:"ГУ ДСНС в Одеській області",veh:"Mercedes-Benz 1224",seats:9,d:"ППУ південного напрямку: ретранслятор SLR5500, 10 портативних радіостанцій, Starlink V2, БпЛА «WINDHOVER» з радіусом дії 8 км. Працював на ліквідації наслідків ворожих ударів по Одесі."},
+      {org:"ГУ ДСНС у Київській області (МОГ)",veh:"КАМАЗ-53213",seats:7,d:"ППУ мобільно-оперативної групи в зоні відчуження (м. Чорнобиль): 11 діб роботи на пожежі внаслідок збиття ворожого БпЛА у Розсохівському та Опачицькому лісництвах. Планується включення до штату зведеного загону."}
+    ],
+    fnote:"Дані станом на 2026 рік. Значна частина парку — гуманітарна допомога від FIRE AID and International Development (Велика Британія)."
+  },
+  s112:{
+    eyebrow:"Єдиний номер",
+    h:"Служба 112: два шляхи виклику",
+    lede:"Заявник сам обирає шлях: набрати 101, 102, 103 чи 104 напряму — або зателефонувати на єдиний номер 112, де call-taker прийме виклик, обробить його та переадресує службі за належністю. Оберіть режим і службу — маршрут оживе.",
+    caller:"ЗАЯВНИК", ct:"Call-taker 112",
+    modeVia:"🔀 Через 112", modeDirect:"📞 Прямий виклик",
+    stHint:"Оберіть службу — і подивіться маршрут виклику",
+    stVia:"112 прийняв, обробив та переадресував виклик →", stDirect:"Прямий виклик без 112 →",
+    only112:"тільки через 112",
+    svc:[
+      {n:"101",t:"ДСНС",full:"Державна служба України з надзвичайних ситуацій",c:"#FF7A1E",direct:true},
+      {n:"102",t:"Поліція",full:"Національна поліція України",c:"#4C8DFF",direct:true},
+      {n:"103",t:"Медики",full:"Екстрена медична допомога",c:"#FF5252",direct:true},
+      {n:"104",t:"Газ",full:"Аварійна служба газової мережі",c:"#FFB020",direct:true}
+    ],
+    note:"<b>Обидва шляхи працюють паралельно.</b> Єдиний номер 112 зручний, коли заявник не знає, яка служба потрібна — оператор сам визначить належність і передасть виклик. Прямі номери 101–104 дають миттєве з'єднання з конкретною службою."
+  },
+  stages:{
+    eyebrow:"Нарощування сил",
+    h:"Система управління на події",
+    lede:"Подія розвивається — система нарощує рівень управління. Клікайте на етапи, щоб побачити ескалацію, або пройдіть їх послідовно.",
+    stTitle:"Рівень події",
+    sevNames:["Штатний режим","Локальна подія","Ускладнена подія","Масштабна подія","НС регіонального рівня"],
+    forcesH:"Задіяні сили",
+    forces:["ОДС — диспетчеризація","ВШР — штаб на місці","МОГ — посилення","Регіональна комісія"],
+    list:[
+      {who:"ОДС",t:"1 етап · Первинне реагування",acts:["Отримання повідомлення","Направлення підрозділів","Дозалучення підрозділів"],c:"#3AD68F"},
+      {who:"ВШР",t:"2 етап · Штаб на місці події",acts:["Створення штабу","Розвідка","Нарощування сил"],c:"#4C8DFF"},
+      {who:"МОГ",t:"3 етап · Посилення управління",acts:["Ресурсне забезпечення","Планування","Комунікація з населенням"],c:"#FFB020"},
+      {who:"Регіональна комісія",t:"4 етап · Регіональний рівень",acts:["Взаємодія із службами","Міжвідомче планування","Додаткові залучення"],c:"#FF5252"}
+    ]
+  },
+  plan:{
+    eyebrow:"Дорожня карта",
+    h:"План впровадження",
+    lede:"П'ять кроків, щоб система запрацювала однаково на всіх рівнях.",
+    steps:[
+      {t:"Розмежування",d:"Чіткий поділ зон відповідальності між рівнями та підрозділами."},
+      {t:"Повноваження",d:"Закріплення прав і обов'язків кожної ролі в системі управління."},
+      {t:"СОП",d:"Стандартні операційні процедури — однакові алгоритми дій для всіх."},
+      {t:"Навчання",d:"Підготовка персоналу: тренінги, тестування, атестація."},
+      {t:"Практика",d:"Відпрацювання на навчаннях і реальних подіях, розбір та вдосконалення."}
+    ]
+  },
+  net:{
+    eyebrow:"Єдина мережа",
+    h:"Єдина мережа центрів управління в НС ДСНС України",
+    lede:"Чотири рівні — одна система. Натисніть на рівень піраміди, щоб побачити, хто на ньому працює.",
+    detEmpty:"Оберіть рівень піраміди — тут з'явиться його опис.",
+    levels:[
+      {t:"Державний рівень",who:"Державний центр управління в НС (ДЦУНС)",d:"Стратегічна координація в масштабах країни: 17 відділів, 126 осіб персоналу, міжвідомча взаємодія та цілодобове чергування.",tag:"126 осіб · 24/7"},
+      {t:"Регіональний рівень",who:"Регіональні центри управління в НС (РЦУНС)",d:"Управління силами та засобами області: координація операцій, диспетчеризація, аналітика та прогнозування.",tag:"кожна область"},
+      {t:"Районний рівень",who:"Відділ оперативного зв'язку (ВОЗ)",d:"Комунікація та диспетчеризація на рівні району: прийом викликів, направлення підрозділів, взаємодія із службами.",tag:"район"},
+      {t:"Місцевий рівень",who:"Оперативно-чергові підрозділи · офіцери-рятувальники громад",d:"Перша ланка реагування: чергові караули підрозділів та офіцери безпеки безпосередньо в громадах.",tag:"громада"}
+    ]
+  },
+  areas:{
+    eyebrow:"Об'єднана структура",
+    h:"Напрями діяльності центру",
+    lede:"П'ять напрямів, що працюють як єдиний механізм. Клікніть на напрям, щоб побачити його зміст.",
+    core:"Напрями діяльності",
+    coreSub:"(об'єднана структура)",
+    detEmpty:"Оберіть напрям на схемі — тут з'явиться його опис.",
+    items:[
+      {ic:"🤝",t:"Взаємодія",d:"Координація з міністерствами, відомствами, місцевою владою та міжнародними партнерами. Спільні протоколи та єдина картина події."},
+      {ic:"🔭",t:"Розвідка",d:"Збір та верифікація даних про обстановку: наземна, повітряна (БпЛА) і технічна розвідка, моніторинг загроз."},
+      {ic:"📦",t:"Ресурси",d:"Облік, планування та розподіл сил і засобів: техніка, обладнання, паливо, резерви для нарощування угруповання."},
+      {ic:"⚙️",t:"Організація операцій",d:"Планування та управління діями підрозділів: постановка завдань, контроль виконання, ротації та логістика операцій."},
+      {ic:"📊",t:"Аналітика",d:"Аналіз перебігу подій, прогнозування розвитку, картографування, статистика та підготовка рішень для керівництва."}
+    ]
+  },
+  forces:{
+    eyebrow:"Сили та засоби",
+    h:"Оперативне підпорядкування центру за напрямами",
+    lede:"Дев'ять напрямів сил і засобів, які центр координує в масштабах держави. Натискайте на номери на хвилі.",
+    selHint:"Оберіть напрям на хвилі вище",
+    items:[
+      {t:"Основні сили",d:"Територіальні органи управління ДСНС України та підпорядковані їм підрозділи (пожежно-рятувальні частини).",ic:"🚒"},
+      {t:"Головний мобільний рятувальний центр",d:"Головний мобільний рятувальний центр швидкого реагування та Мобільний рятувальний центр — головні та мобільні центри швидкого реагування.",ic:"🚁"},
+      {t:"Навчальні заклади",d:"Національний університет цивільного захисту України (Черкаси) та Львівський державний університет безпеки життєдіяльності (Львів).",ic:"🎓"},
+      {t:"Гідрометеорологічний центр",d:"Гідрометеорологічна інфраструктура, включно з тектонічною, гідрологічною та радіологічною розвідкою.",ic:"🌦️"},
+      {t:"Зв'язок",d:"Центр зв'язку та управління ДСНС (Переяслав) і Загальнодержавна централізована система оповіщення цивільного захисту.",ic:"📡"},
+      {t:"Авіація",d:"Головний авіаційний координаційний центр пошуку і рятування та Спеціальний авіаційний загін цивільного захисту.",ic:"✈️"},
+      {t:"Підрозділи державного управління",d:"Підрозділи цивільного захисту органів державної влади.",ic:"🏛️"},
+      {t:"Координація",d:"Водолазно-рятувальні сили (Одеса), гірські рятувальники (Львів), гірничорятувальні підрозділи (Кривий Ріг).",ic:"🧗"},
+      {t:"Піротехніка",d:"Міжрегіональний центр гуманітарного розмінування та швидкого реагування.",ic:"💥"}
+    ]
+  },
+  footer:"ДСНС України · Тренінговий модуль 1 · Управління в надзвичайних ситуаціях"
+},
+en:{
+  brand:"Emergency Management", brandSub:"", kbd:"sections", pres:"Presentation", presStop:"Stop",
+  nav:["Architecture","State Center","Network","Regional","MOG","Dispatch","MCP","112","Escalation","Plan"],
+  hero:{
+    eyebrow:"Interactive training · Module 1",
+    title:'Emergency <span class="hl">management</span> system',
+    lede:"How the response system is built — from a caller dialing 112 to the regional commission taking charge. Click through the diagrams, run the simulations and see how it all works together.",
+    chips:[["17","state center units","var(--orange)"],["126","personnel","var(--violet)"],["4","network levels","var(--blue)"],["9","force areas","var(--amber)"],["6","MOG specialists","var(--green)"],["1","single number · 112","var(--red)"]],
+    cta1:"Start with the system", cta2:"Simulate a 112 call",
+    tags:["STATE","REGION","MOG","SCENE"]
+  },
+  arch:{
+    eyebrow:"SES of Ukraine",
+    h:"Architecture of the emergency management system",
+    lede:"The whole system on one screen. Click any block — the center, coordination bodies, centrally subordinated formations or operational groupings — and unfold the details.",
+    rootT:"THE STATE EMERGENCY MANAGEMENT CENTER",
+    rootS:"17 units · 126 personnel · click to open the structure",
+    orgH:"Bodies of cooperation and coordination of the SES system by areas",
+    arfH:"Centrally subordinated emergency and rescue formations",
+    ogH:"Operational command of forces and assets · Regional management centers",
+    coordNote:"Territorial SES bodies performing overall coordination and force engagement within the grouping",
+    draftNote:"· draft description · final text to be updated ·",
+    ogHint:"click to expand the oblasts",
+    orgs:[
+      {t:"Ukrainian Hydrometeorological Center",d:"Weather forecasts, storm warnings and hydrological monitoring — data for nationwide response planning."},
+      {t:"CBRN Office (radiation & chemical protection)",d:"Coordinates radiation and chemical protection: threat assessment, methodological support of CBRN units, liaison with international mechanisms."},
+      {t:"Directorate for Civil Protection in State Authorities",sub:"Verkhovna Rada · Cabinet of Ministers · Office of the President",d:"Provides civil protection in the highest state authorities and links the SES system with them."},
+      {t:"Mountain Rescue Coordination Center",sub:"Lviv",d:"Coordinates mountain search & rescue operations and mountain rescuer training."},
+      {t:"Water Rescue Coordination Center",sub:"Odesa",d:"Coordinates diving & rescue operations and safety on water bodies."},
+      {t:"Main Aviation Search & Rescue Coordination Center",d:"Aviation search and rescue: flight coordination, liaison with other agencies' aviation."},
+      {t:"Mine Action Office",d:"Coordinates mine action: registry of contaminated areas, demining prioritization, liaison with mine action operators."},
+      {t:"Communication and Control Center",sub:"Pereiaslav",d:"Resilient SES communications and the national centralised civil protection notification system."},
+      {t:"Mining Rescue Coordination Center",sub:"Kryvyi Rih",d:"Emergency and rescue operations at mining enterprises and underground facilities."},
+      {t:"Coordination Center for Emergency & Rescue Operations",sub:"at the Main Mobile Rapid Response Rescue Center",d:"Coordinates emergency and rescue operations carried out by centrally subordinated formations."}
+    ],
+    arf:[
+      {t:"Main Mobile Rapid Response Rescue Center",spec:"SIGMA",d:"Special unit \u201cSIGMA\u201d — specialization: clearance of explosive ordnance with radioactive components."},
+      {t:"Mobile Rescue Center \u201cOdesa\u201d",d:"Mobile rescue center of the southern direction: rapid response forces for large-scale incidents."},
+      {t:"Mobile Rescue Center \u201cSumy\u201d",d:"Mobile rescue center of the north-eastern direction."},
+      {t:"Interregional Humanitarian Demining Center",d:"Clearing territories of explosive ordnance, humanitarian demining of de-occupied communities."},
+      {t:"Interregional Rapid Response Center for Water Bodies",spec:"SIGMA",d:"Special unit \u201cSIGMA\u201d — specialization: underwater demining, special underwater operations."},
+      {t:"Special Rapid Response Aviation Detachment",spec:"DELTA",d:"Special unit \u201cDELTA\u201d — specialization: high-complexity operations, doubled physical fitness requirements, universal special operations."},
+      {t:"Mobile Rescue Center \u201cLviv\u201d",d:"Mobile rescue center of the western direction."},
+      {t:"Mobile Rescue Center \u201cDonetsk-Luhansk\u201d",d:"Mobile rescue center of the eastern direction."},
+      {t:"Mobile Rapid Response Center for Unmanned Systems",d:"UAVs and robotic systems for reconnaissance, monitoring and operations support."},
+      {t:"Rapid Response Logistics Center",d:"Operational logistics: equipment, materiel, reserves and force rotations."}
+    ],
+    og:[
+      {t:"Kyiv Operational Grouping",obl:["Kyiv oblast","Kyiv city","Chernihiv oblast"]},
+      {t:"Central Operational Grouping",obl:["Poltava oblast","Cherkasy oblast","Kirovohrad oblast","Vinnytsia oblast","Khmelnytskyi oblast"]},
+      {t:"Eastern Operational Grouping",obl:["Kharkiv oblast","Sumy oblast","Dnipropetrovsk oblast","Donetsk oblast","Zaporizhzhia oblast"]},
+      {t:"Southern Operational Grouping",obl:["Odesa oblast","Mykolaiv oblast","Kherson oblast"]},
+      {t:"Western Operational Grouping",obl:["Lviv oblast","Zakarpattia oblast","Ivano-Frankivsk oblast","Chernivtsi oblast"]},
+      {t:"Northern Operational Grouping",obl:["Rivne oblast","Volyn oblast","Ternopil oblast","Zhytomyr oblast"]}
+    ]
+  },
+  dcuns:{
+    eyebrow:"Level 01 · State",
+    h:"The State Emergency Management Center",
+    lede:"The Center unites four functional blocks — 17 units, 126 personnel. Expand a block and click a unit to open its full description.",
+    open:"expand units", close:"collapse",
+    draftNote:"",
+    groups:[
+      {n:"01",t:"Response units",c:"var(--orange)",d:[
+        "Rapid Response Unit",
+        "Special Operations Coordination Unit"]},
+      {n:"02",t:"Analytical units",c:"var(--blue)",d:[
+        "Unit for Unmanned and Robotic Systems, Electronic Reconnaissance and Warfare",
+        "Hydrometeorology Unit",
+        "Unit of Duty Officers for CBRN Protection Analysis and Information",
+        "Logistics Support Unit for Forces and Equipment",
+        "Unit of Duty Officers for Medical Force Coordination",
+        "Unit of Duty Officers for Mine Action"]},
+      {n:"03",t:"Information management units",c:"var(--violet)",d:[
+        "Operational Information and Coordination Unit",
+        "Cyber Incident Response Unit",
+        "Unit for Operational Analysis, Forecasting and Information Management",
+        "Media Monitoring and Communications Unit"]},
+      {n:"04",t:"Liaison & support units",c:"var(--green)",d:[
+        "Unit for Interagency Coordination and Administration",
+        "International Monitoring and EU ERCC Liaison Unit",
+        "Unit of Duty Officers at the CMU Command Post",
+        "Unit of SES Duty Officers at the C2 Posts of Security and Defence Components",
+        "Unit of SES Duty Officers at the MIA Situation Center"]}
+    ],
+    info:[
+      [
+        ["Operates on a round-the-clock duty basis and ensures continuous command and control of civil protection forces. Its core task is the collection, processing, consolidation and analysis of situational information from areas affected by emergencies, fires and hazardous events. Based on this data, the unit promptly informs SES leadership, the top leadership of the state and partner services about existing or potential threats.",
+         "The unit is responsible for coordinating the Operational Rescue Service of Civil Protection across all functional regimes, including the state of emergency and the special period. Its specialists organize the rapid engagement of duty forces and specialized emergency-rescue formations, monitor their readiness, and handle the receipt and transmission of terrorist threat signals, rapid alerting of units, and information exchange with the Security Service of Ukraine, the Ministry of Defence, the State Border Guard Service and other counter-terrorism actors."],
+        ["Operates within the round-the-clock duty shift of the State Emergency Management Center. Its primary task is uninterrupted operational monitoring, collection and verification of information on fires, emergencies and hazardous events. The unit's personnel remain in constant readiness for immediate deployment directly to the threat or incident zone to conduct an initial assessment of the circumstances, evaluate the scale and hazards, and rapidly relay verified data back to the duty shift to sustain continuous command.",
+         "On scene, the unit's specialists (operational and senior operational duty officers) work alongside the incident commander, local headquarters and authorities, coordinating the actions of the engaged rescue units. They also prepare situation development forecasts, determine the need for additional resources, support the logistics of inter-oblast SES force movements, keep an operational record of engaged assets, and provide hands-on methodological assistance to field units."],
+        ["Functions as a specialized command hub for the most complex rescue missions requiring specific skills, certifications and special equipment. The unit's main task is to ensure fast, coordinated and safe operations by the SES's specialized formations — mountain search-and-rescue teams, diving units and paramilitary mining rescue units. Its specialists maintain a precise registry of narrow-profile experts (climbers, divers, K-9 handlers) and special equipment to deploy them rapidly to high-risk zones.",
+         "In practice, the unit directly coordinates searches for missing hikers and the evacuation of people from avalanches or hard-to-reach mountain terrain, including with aeromedical evacuation. It also commands operations on water (ice rescue, flood response, underwater search) and coordinates actions during major accidents at mines, organizing logistics and rescuer rotation throughout prolonged special operations."],
+        ["Provides uninterrupted round-the-clock duty and executes nationwide alerting within the Unified State Civil Protection System of Ukraine. The unit operates from the protected command post at the Cabinet of Ministers facility, where duty shifts coordinate actions and alert central executive bodies, local state administrations and territorial SES bodies.",
+         "Core functions include: immediate notification of SES leadership and nationwide alerting via automated systems in case of emergencies (including of a military nature) or threats to hydraulic structures; information exchange with the Anti-Terrorist Center Staff at the SSU, the MIA and the National Police; continuous monitoring of the integrity and operability of notification systems (\u201cHABARDYN\u201d, \u201cZASTsO\u201d) with technical readiness checks; and classified records management. Duty officers also prepare reports for leadership and enforce the security regime at the facility."],
+        ["The unit performs a critical wartime coordination function, maintaining uninterrupted round-the-clock duty of its specialists directly at military command posts — the General Staff of the Armed Forces, the Land Forces Command, the Joint Forces Command, the Territorial Defence Forces Command and others. Its main task is sustained interaction and operational information exchange between the SES and the Defence Forces of Ukraine to protect the population under the armed aggression of the russian federation.",
+         "Duty officers continuously consolidate data on emergencies and fires, recording in detail the consequences of enemy air attacks: intercepts, strikes and debris falls. At scheduled times (05:00, 07:00 and 17:00) they report to the military command on the progress of rescue operations, humanitarian demining in de-occupied territories and overall SES force engagement, take part in drafting orders on engaging rescuers in defence tasks, and relay civil alert signals into the military command post network."],
+        ["Maintains round-the-clock duty directly at the Situation Center of the Ministry of Internal Affairs. Its main task is continuous coordination and rapid exchange of operational, video, audiovisual and geospatial information between the SES and all MIA system actors — the National Police, the National Guard and the State Border Guard Service — enabling rapid response to threats to life, fires and large-scale emergencies.",
+         "The unit's specialists conduct enhanced monitoring of the security environment and critical infrastructure, recording disruptions to electricity, heating, gas and water supply, the consequences of massive strikes on the energy sector and the progress of restoration works. Throughout the day, duty officers produce analytical digests, briefs (including on blackouts) and databases on wildfires, water incidents, demining and the operation of resilience points for MIA leadership. When the situation deteriorates sharply, the unit arranges additional SES forces to reinforce the Situation Center."]
+      ],
+      [
+        ["Maintains round-the-clock duty for continuous monitoring and analysis of hazardous and severe weather phenomena, as well as chemical and radiological contamination of the environment — ambient air, surface waters and soils. The unit's main goal is to provide operational units and leadership with timely, reliable information on weather threats to improve decision-making and to calculate the forces and assets required for response.",
+         "In daily operations, its specialists cooperate closely with the Ukrainian Hydrometeorological Center of the SES, the Hydrometeorological Center of the Black and Azov Seas and the Danube Hydrometeorological Observatory. Using this data, they identify potentially dangerous zones, contribute to response scenarios for natural hazards, prepare daily operational briefs and provide constant hydrometeorological support to SES units during emergency response, firefighting and rescue operations."],
+        ["Operates on a round-the-clock basis and is responsible for continuous collection, processing, consolidation and verification of data on threatened or occurring emergencies and hazardous events. Its main purpose is an in-depth assessment of the operational situation, analysis of natural and man-made factors, and development of forecasts of how the situation will evolve — providing the duty shift with the data needed for effective command decisions.",
+         "The unit's hallmark is the active use and development of information technology. Its specialists build, maintain and improve dedicated web-based systems, applications and automated mathematical forecasting suites. With these tools they model emergency development scenarios, calculate the forces and assets required for response and shape response algorithms. The unit also provides methodological guidance and practical assistance to regional emergency management centers in organizing information-analytical work."],
+        ["Works around the clock and is responsible for collecting, processing and analyzing information on the consequences of enemy air attacks, as well as coordinating all mine action activities. The unit maintains continuous interaction with the Center's duty shift, the MIA Situation Center and regional SES management centers. For real-time situational awareness, its specialists feed data into the \u201cSOTA\u201d information-analytical system and continuously track the air situation via the \u201cVIRAZH\u201d system.",
+         "Daily, the unit consolidates the results of EOD team operations into reports for SES, Armed Forces and MIA leadership. Key activities include keeping records of specialized demining (mechanized, K-9 and underwater clearance), overseeing planning in the IMSMA Core system, and gathering data on explosive ordnance accidents among civilians and rescuers — including the documentation of munitions prohibited under international law."],
+        ["Operates on a round-the-clock basis and is responsible for continuous analysis of the information space concerning the SES and civil protection at large. Its specialists systematically monitor traditional media and social platforms (Facebook, Telegram, YouTube) to detect emergency reports and to rapidly track fakes, manipulation and disinformation. Beyond the national information space, the unit monitors aggressor-state resources and global media for innovations and best practice in fire and rescue services.",
+         "Based on the collected information, the unit assesses information and reputational risks, prepares analytical briefs and digests, and drafts official rebuttals and clarifications to neutralize negative impact. During large-scale emergencies it supports crisis communication, handles journalists' inquiries and, in coordination with the Communications Directorate, prepares official comments. The team also develops public safety guidance and implements outreach measures to build trust in the SES."],
+        ["Maintains round-the-clock duty and ensures continuous SES cooperation with international partners. The unit's main task is monitoring European and global emergency tracking systems (GDACS, GWIS, EFFIS and others) and direct liaison with the EU Emergency Response Coordination Centre (ERCC) — including activation of the EU Civil Protection Mechanism, processing assistance requests and coordinating humanitarian missions. The unit also keeps permanent contact with NATO and IAEA coordination centers and Ukraine's Ministry of Foreign Affairs.",
+         "The unit carries a strong communications and representative function: its specialists handle inquiries from English-speaking citizens, translate correspondence and materials for the SES website, and provide language support at international events. They officially represent Ukraine in the EU Civil Protection Mechanism (including secondments to the ERCC office in Brussels), take part in international exercises and working groups, and support search-and-rescue and humanitarian operations involving Ukrainian rescuers abroad."]
+      ],
+      [
+        ["Maintains round-the-clock duty for continuous monitoring of information security events, threat detection and initial analysis of cyber incidents in the SES local network. The unit's specialists provide comprehensive protection of information resources, the internal network and external communication channels, using modern tools including the ArcSight SIEM, Cisco Firepower firewalls and a Cloudflare-based Web Application Firewall. Upon detecting anomalous activity or attacks, the unit rapidly classifies the incident, isolates compromised devices, contains the threat and minimizes its impact.",
+         "Beyond protection and response, the unit strictly controls access to the departmental network, manages connections through secure VPN channels, tracks user activity and oversees the health of servers and network equipment. A key element is constant interaction with national cybersecurity actors (SSU, CERT-UA, the NSDC's NCCC, the State Special Communications Service) and international teams (Google Mandiant, Unit 42) for threat intelligence sharing and joint investigations. The unit also runs cyber hygiene training for SES personnel and participates in international projects and cybersecurity competitions."],
+        ["Operates around the clock and is responsible for monitoring, collecting and analyzing data on the use of robotics and unmanned systems across the SES. Its specialists continuously track available electronic reconnaissance and warfare assets and assess operational needs for unmanned systems in emergency response. When required, unit personnel deploy directly to the incident zone, where they operate unmanned aircraft systems for reconnaissance, threat assessment and on-site verification of operational information.",
+         "Alongside hands-on operations, the unit provides continuous information-analytical support: it collects daily reports from territorial units, tracks their work through the situational awareness system and oversees crew and personnel rotations for robotic operations. The specialists provide practical and methodological assistance to SES units and take part in command-staff exercises and readiness inspections of unmanned and robotic systems."]
+      ],
+      [
+        ["Responsible for establishing and continuously coordinating information exchange between the Center, central executive bodies, civil protection services and other response actors. The unit's specialists prepare cooperation documentation, develop and refine mutual notification algorithms, and keep up-to-date databases of contact persons and communication channels of authorities and strategic enterprises. The unit maintains cooperation with the SSU, the Ministry of Defence, the State Border Guard Service and the State Guard Directorate, including within counter-terrorism activities.",
+         "An important element is the administrative-analytical function: the unit runs the Center's official records management, handles classified documents and strictly controls deadlines for executing leadership instructions and SES board decisions. After emergency response operations, its specialists analyze the actions of the engaged services, identify systemic communication problems and initiate amendments to procedures to eliminate interagency shortfalls for the future."],
+        ["Responsible for organizing and continuously sustaining the logistics of Operational Rescue Service units during emergency and hazardous event response. Key tasks include operational control over inter-oblast movement and redeployment of forces and assets, and precise operational accounting of all resources available and engaged in response — regardless of their departmental affiliation.",
+         "Beyond practical control, the unit performs a vital analytical and coordination function: it gathers supply status data, analyzes logistics risks and prepares substantiated proposals for SES leadership on engaging additional resources, redistributing units or optimizing logistics as the operational situation unfolds. The unit also maintains logistics and information cooperation with other security and defence sector bodies of Ukraine — the SSU, the Ministry of Defence and the State Border Guard Service, including during counter-terrorism measures."],
+        ["Operates on a round-the-clock duty basis and is responsible for continuous collection, analysis and processing of information on threats or occurrences of emergencies involving radiation accidents, releases of hazardous chemicals and the potential use of weapons of mass destruction. The unit's specialists provide information-analytical support to response operations and maintain constant interaction with MIA duty services, the Support Forces Command of the Armed Forces, the SSU and the National Guard of Ukraine.",
+         "The unit actively employs specialized digital tools: it feeds the CBRN dashboard, monitors the air situation via the \u201cVIRAZH\u201d system and uses AVID software for real-time visualization of the radiation situation and detected sources of ionizing radiation. Duty officers forecast the development of chemical accidents using dedicated methodologies and keep precise records of CBRN protection unit engagement in special operations."],
+        ["Maintains round-the-clock duty and is responsible for continuous collection, processing and analysis of information on the functioning of medical forces and assets within the civil protection system during emergencies or threats thereof. Its main task is coordinating the medical units engaged in response, in close cooperation with healthcare facilities, emergency medical services and other medical formations. For situational control, the specialists continuously monitor the \u201cSOTA\u201d system and the \u201cVIRAZH\u201d air situation GIS.",
+         "During response to crisis events, the unit ensures continuous exchange of vital information between the Center, territorial management bodies and hospitals: it verifies casualty numbers and condition, hospital surge capacity, and the need for additional forces or medical evacuation. The consolidated information is compiled daily into reports for the leadership of the SES, the MIA, the Armed Forces of Ukraine and other services."]
+      ]
+    ]
+  },
+  rcuns:{
+    eyebrow:"Level 02 · Region",
+    h:"Structure of regional emergency management centers",
+    lede:"Five divisions of the regional center cover the full command cycle of the garrison — from call intake to analytics. Click a card to open the division's description.",
+    cards:[
+      {ic:"🧭",t:"Operational Information and Coordination Division",d:["Round-the-clock command of garrison forces & assets","Collection, analysis & dissemination of operational information","Unit coordination and leadership reporting","Readiness control of civil protection forces"]},
+      {ic:"🚒",t:"Rapid Response Division",d:["Round-the-clock monitoring of the operational situation","On-scene command directly from the incident site","Coordination of command bodies and CP forces"]},
+      {ic:"📊",t:"Division for Operational Analysis, Forecasting and Information Management",d:["Monitoring, analysis & forecasting of the situation","Information-analytical products for decision-making","Improvement of information-analytical systems"]},
+      {ic:"🎧",t:"Operational Dispatch Service Division",d:["Round-the-clock intake of emergency & fire reports","Timely dispatch of forces and assets","Coordination of the garrison's dispatch services"]},
+      {ic:"🤝",t:"Sector for Interagency Coordination and Administration",d:["Interagency cooperation & mutual notification","Regulatory & administrative documents","Records management & execution control"]}
+    ],
+    info:[
+      "The division provides round-the-clock operational command of the garrison's forces and assets; organizes the collection, processing, analysis and dissemination of operational information on emergencies, fires and hazardous events; coordinates unit actions during response; keeps leadership promptly informed and liaises with authorities and other services; and monitors the readiness of civil protection forces to perform their assigned tasks.",
+      "The division provides round-the-clock monitoring and analysis of the operational situation and exercises operational command and coordination of command bodies and civil protection forces during response to fires, emergencies and hazardous events — directly from the incident scene.",
+      "The division provides round-the-clock monitoring, collection, processing, analysis and forecasting of the operational situation, prepares information-analytical products and proposals for command decisions during response to fires, emergencies and hazardous events, and contributes to improving information-analytical systems, reviewing civil protection force actions and organizing the regional center's activity.",
+      "The division ensures round-the-clock intake and processing of reports on fires, emergencies and hazardous events, timely dispatch of forces and assets to the call location, coordination of the garrison's operational dispatch services and cooperation with other operational services.",
+      "The sector organizes interagency cooperation and mutual notification, develops and refines regulatory and administrative documents, plans the regional center's activity, maintains official records management and controls the execution of documents, instructions and adopted command decisions."
+    ]
+  },
+  mog:{
+    eyebrow:"Level 03 · Incident scene",
+    h:"Mobile Operations Group",
+    lede:"The MOG is a team of specialists deployed to the incident scene. Click a role to see how it is staffed.",
+    core:"MOG",
+    lvl:"Formed at the Main Directorate (oblast) level",
+    detTitle:"Select a specialist",
+    detEmpty:"Click any role on the orbit — its description and staffing sources will appear here.",
+    srcLabel:"Staffed from:",
+    roles:[
+      {ic:"🛡️",t:"Community Rescue Officer",desc:"Community liaison at the scene, the first coordination point for the public.",src:["District Directorate","Main Directorate","Department"]},
+      {ic:"📦",t:"Resources & Logistics Specialist",desc:"Sustains forces and assets: equipment, fuel, materials, rotations.",src:["District Directorate","Main Directorate","Department"]},
+      {ic:"📣",t:"Communications Specialist",desc:"Public coverage of the incident, media relations and public alerts.",src:["Main Directorate","Department"]},
+      {ic:"⚡",t:"Response Specialist",desc:"Operational command of unit actions directly at the scene.",src:["Response Directorate","Response Department"]},
+      {ic:"🏠",t:"Civil Protection Specialist",desc:"Protecting the population: evacuation, shelters, life support.",src:["Main Directorate","Department"]},
+      {ic:"📡",t:"Signals Specialist",desc:"Resilient communications between HQ, units and command centers.",src:["District Directorate","Main Directorate","Department"]}
+    ]
+  },
+  ods:{
+    eyebrow:"Call flow",
+    h:"Operational dispatch service structure",
+    lede:"The incident's path: from the caller's dial to regional center coordination. Run the simulation — the signal travels down the whole chain.",
+    sim:"▶ Run simulation", reset:"Reset",
+    stIdle:"AWAITING CALL", stRun:"CALL IN PROGRESS", stDone:"INCIDENT UNDER CONTROL",
+    chain:[
+      {ic:"📞",t:"Caller",s:"Dials 101 or 112"},
+      {ic:"🎧",t:"Dispatcher / Operator",s:"Takes the call · dispatches units · coordinates their actions"},
+      {ic:"🚨",t:"Duty Officer",s:"Dispatches the crew · liaises with services · tracks the incident"},
+      {ic:"🚁",t:"MOG + Rapid Response",s:"Takes on-scene command · sets up the HQ · runs planning"},
+      {ic:"🗼",t:"Regional Center (base)",s:"Overall unit coordination · development forecast · planning rollout"}
+    ],
+    scenH:"Where the call comes in",
+    scenLede:"A call can enter the system at any level — the regional center, the district unit, or straight to the unit's duty officer. Pick a scenario and watch how the call, forces and information move.",
+    legend:[["Call","var(--orange)"],["Dispatching forces","var(--blue)"],["Information flow","var(--green)"]],
+    lvls:["OBLAST","DISTRICT","UNIT"],
+    nds:{caller:"CALLER",callerS:"101 · 112 · in person",rc:"REGIONAL CENTER",rcS:"Dispatcher · oblast",voz:"DISTRICT UNIT",vozS:"Operator · district",du:"DUTY OFFICER",duS:"Fire & rescue unit",tech:"CREW",techS:"Vehicles roll out"},
+    scenHint:"Pick a scenario above — the animation shows how the call, forces and information move.",
+    scen:[
+      {btn:"📞 Regional center",t:"The call comes to the regional center (dispatcher)",steps:[
+        "The caller dials — the regional center dispatcher takes the call.",
+        "The dispatcher sends the nearest units — vehicles roll out.",
+        "Information is passed to the district unit and the duty officer for tracking.",
+        "The regional center coordinates the incident and calls up more forces if needed."]},
+      {btn:"📞 District unit",t:"The call comes to the district unit (operator)",steps:[
+        "The caller dials — the district unit operator takes the call.",
+        "The operator dispatches the crew via the unit's duty officer — vehicles roll out.",
+        "Information is reported up to the regional center — the incident is registered oblast-wide.",
+        "The district unit coordinates units and interagency liaison in the district."]},
+      {btn:"🚶 Duty officer",t:"Direct approach to the unit's duty officer",steps:[
+        "The caller phones or arrives at the unit in person and reports the incident to the duty officer.",
+        "The duty officer takes the report and immediately passes it to the district unit.",
+        "The district unit dispatches vehicles and units to the scene.",
+        "The district unit reports to the regional center — the incident is tracked at every level."]}
+    ],
+    facts:[["24/7","round-the-clock duty"],["101 · 112","call intake channels"],["3","dispatch levels"],["1","common operational picture"]],
+    algoH:"Call handling algorithm in the dispatch service",
+    algoLede:"Every call goes through five steps — from the first ring to handover to the on-scene incident commander.",
+    algo:[
+      {ic:"📥",t:"Call intake",d:"The dispatcher takes the 101/112 call, confirms the address, incident type and whether anyone is injured."},
+      {ic:"🏷️",t:"Incident classification",d:"Determining the incident type and rank — this defines the initial dispatch package."},
+      {ic:"🚒",t:"Dispatching forces",d:"Sending the nearest units per the turnout schedule and notifying the duty officer."},
+      {ic:"🔄",t:"Coordination",d:"Calling up additional units, interagency liaison: police, medics, utility services."},
+      {ic:"📝",t:"Tracking & reporting",d:"Keeping the incident timeline, reporting to command, logging in operational records."}
+    ],
+    rolesH:"Three dispatch levels",
+    roles:[
+      {lv:"REGIONAL CENTER · OBLAST",c:"var(--orange)",t:"Dispatcher",d:["Oblast-level communication","Unit dispatch & coordination","Interagency cooperation"]},
+      {lv:"DISTRICT LEVEL",c:"var(--blue)",t:"Operator",d:["District-level communication","Unit dispatch & coordination","Interagency cooperation"]},
+      {lv:"UNIT",c:"var(--green)",t:"Duty Officer",d:["Crew coordination","Interagency cooperation"]}
+    ]
+  },
+  ppu:{
+    eyebrow:"Headquarters on wheels",
+    h:"Mobile Command Post (MCP)",
+    lede:"The Mobile Command Post is a vehicle-based headquarters that deploys directly to the scene of an emergency or a major fire. Within minutes it unfolds into a fully functional command point: communications, coordination, working groups, the incident commander's staff — all running autonomously right in the field. Press \u201cDeploy\u201d and watch it happen.",
+    deploy:"▶ Deploy the MCP", pack:"Pack up",
+    phases:["Arrival at the incident scene","Raising the comms and lighting masts","Starlink, repeater and network on air","UAV airborne — reconnaissance","HQ deployed · command is operational"],
+    stats:[["12","MCPs across the SES"],["6–22","workstations each"],["24/7","autonomous operation"],["100%","with satellite connectivity"]],
+    capH:"What the MCP provides on scene",
+    caps:[
+      {ic:"📡",t:"Communications",d:"DMR and TETRA digital radio, repeaters with 30–50 km coverage, vehicle and portable radios, aviation and marine bands, HF links — a resilient channel to every unit and command center.",eq:["Motorola SLR5500/8000 repeaters","DM4601e · DP4801e · TETRA MTP6650 radios","ICOM aviation & marine bands","SRSh-5000 radio relay stations","GSM signal boosters"]},
+      {ic:"🖥️",t:"HQ & command",d:"Equipped workstations for the incident commander's staff, operational and working groups: computers, access to departmental systems, records, mapping — a full command point right at the scene.",eq:["6–22 automated workstations","Laptops & all-in-ones with departmental software","MFPs for printing and scanning","Interactive panels and tablets","Secure access to SES systems"]},
+      {ic:"🎥",t:"Monitoring & video",d:"Robotic PTZ cameras on masts with full 360° coverage, live streaming from the scene, a weather station and radiation monitoring — the complete picture for the HQ and command centers.",eq:["360° PTZ cameras on 10–12 m masts","Video recorders and surveillance monitors","Bresser 7-in-1 weather stations","Dosimeters and radiation display boards","External LED screens for public information"]},
+      {ic:"🛰️",t:"Internet & network",d:"A Starlink satellite terminal in every MCP, 4G/LTE routers with channel redundancy, secure VPN tunnels to the departmental network, firewalls — internet and SES system access anywhere.",eq:["Starlink satellite kits","Teltonika · MikroTik 4G/LTE routers","FortiGate · Cisco firewalls","Telephony and virtualization servers","Wi-Fi network for working groups"]},
+      {ic:"📹",t:"Video conferencing",d:"Cisco Webex terminals, IP video phones, conference systems — the on-scene HQ joins briefings with the State Center, regional centers and state leadership in real time, with live UAV video feeds.",eq:["Cisco Webex Board / Room Kit terminals","Cisco 8845/8865 IP video phones","Logitech conference cameras","UAV video streamed into briefings","Soundbars and microphone systems"]},
+      {ic:"🔋",t:"Autonomy",d:"Diesel generators up to 33 kW, guaranteed power systems and UPS, lighting masts — the MCP runs around the clock with no external grid: power, light, climate and welfare for the personnel.",eq:["6–33 kW diesel generators","APC · Victron · EcoFlow UPS systems","Lighting masts and floodlights","Air conditioning and autonomous heaters","Welfare compartment for personnel"]},
+      {ic:"🚁",t:"Aerial reconnaissance",d:"Organic UAVs (DJI Matrice 30T, Autel EVO Max 4T and others) with thermal imaging: incident zone reconnaissance, scale assessment, search for people, live feed to the HQ and command centers, drone detection.",eq:["DJI Matrice 30T/300 · Autel EVO Max 4T UAVs","Thermal cameras for night operations","Operating radius up to 15–20 km","Drone detection systems (DDSR)","Live streaming to the HQ and VTC"]},
+      {ic:"📢",t:"Public address",d:"Loudspeakers and hand-held megaphones for alerting personnel and the population in the incident zone, external LED boards, siren-PA units — the information reaches everyone.",eq:["Hand-held megaphones","External LED boards","Siren-PA unit for convoy priority","Radiation level display board","Information duplicated outside the MCP"]}
+    ],
+    fleetH:"The MCP fleet across the SES",
+    fleetLede:"Twelve mobile command posts across the country — from the SES central apparatus to the oblast Main Directorates. Click a card for details.",
+    seats:"workstations",
+    fleet:[
+      {org:"Communication & Control Center (Pereiaslav)",veh:"Ford Trucks 1842T · expandable semi-trailer",seats:22,d:"The SES flagship MCP: a TETRA base station, mobile LTE infrastructure, Cisco VTC servers for 96 participants, the SANSA satellite auto-tracking system and a 33 kW generator. Deploys a fully secured communications node anywhere in the country."},
+      {org:"ORS CP Support Directorate",veh:"Astra HD9 64.42 · expandable body",seats:11,d:"The central apparatus MCP-M on an all-wheel-drive chassis: SLR5500 repeaters, a Vertex HF radio, 7 laptops, Starlink and a Matrice 30T UAV. Actively engaged in response to missile strike consequences in Kyiv city and oblast."},
+      {org:"Main Directorate in Lviv oblast",veh:"Ford Trucks 1842T · semi-trailer",seats:22,d:"The large western-direction MCP: radios in every band (including aviation and marine), a Webex Board Pro 55 terminal, a PowerEdge R750 server, an outdoor LED video wall and a secured perimeter with 5 cameras."},
+      {org:"Main Directorate in Chernihiv oblast",veh:"Mercedes-Benz Atego 1224",seats:9,d:"ICOM aviation-band radios, 10 Motorola R7 portables, a robotic camera with recognition range up to 1.7 km. Worked on strike response in Shostka and Kyiv oblast."},
+      {org:"Main Directorate in Cherkasy oblast",veh:"Mercedes-Benz 1224",seats:8,d:"An SLR8000 repeater, ICOM aviation radios, a mini-PC for VTC. Engaged in strike response operations in Kyiv. Currently undergoing refit and registration."},
+      {org:"Main Directorate in Ivano-Frankivsk oblast",veh:"Renault K HD009 · expandable body",seats:11,d:"SRSh-5000 radio relays, VHF+UHF repeaters, 16 portable radios, a Cisco Room Bar terminal and a Matrice 30T thermal UAV. Deployed for search-and-rescue and debris clearance operations in Ternopil."},
+      {org:"Main Directorate in Rivne oblast",veh:"Mercedes-Benz Atego 1224",seats:9,d:"Over 18 exercises plus real deployments: firefighting after a strike on the PS-330 substation in Rivne. TERRA P+ dosimeters, CBRN protection kits, an Autel EVO Max 4T UAV and a DDSR V3 drone detection system."},
+      {org:"Main Directorate in Poltava oblast",veh:"Mercedes-Benz Atego 1224 (2017)",seats:6,d:"The most combat-engaged MCP of 2026: nine deployments to fires caused by enemy strikes — oil depots, Ukrnafta processing facilities, industrial zones of Poltava and Kremenchuk. Starlink, a Mavic 3 UAV and a weather station."},
+      {org:"Main Directorate in Sumy oblast",veh:"Mercedes-Benz (2007)",seats:7,d:"The border-direction MCP: a DM4601e vehicle radio, a GSM booster, Logitech VTC, Starlink, a FoxFury lighting mast and a 15.3 kW Fischer Panda generator."},
+      {org:"Main Directorate in Kharkiv oblast",veh:"Mercedes-Benz Atego 1224",seats:7,d:"Reinforced monitoring fit: a WizSense 360° robotic camera, two managed IP cameras, a satellite communications station, server units, a radiation display board and an Autel EVO 2 Dual thermal UAV."},
+      {org:"Main Directorate in Odesa oblast",veh:"Mercedes-Benz 1224",seats:9,d:"The southern-direction MCP: an SLR5500 repeater, 10 portable radios, Starlink V2 and the \u201cWINDHOVER\u201d UAV with an 8 km radius. Worked on response to enemy strikes on Odesa."},
+      {org:"Main Directorate in Kyiv oblast (MOG)",veh:"KAMAZ-53213",seats:7,d:"The mobile operations group MCP in the Exclusion Zone (Chornobyl): 11 days on a wildfire caused by a downed enemy UAV in the Rozsokhivske and Opachytske forestries. Planned for inclusion in the consolidated detachment."}
+    ],
+    fnote:"Data as of 2026. A significant part of the fleet is humanitarian aid from FIRE AID and International Development (United Kingdom)."
+  },
+  s112:{
+    eyebrow:"Single number",
+    h:"Service 112: two ways to call",
+    lede:"The caller chooses the route: dial 101, 102, 103 or 104 directly — or call the single number 112, where the call-taker receives, processes and forwards the call to the responsible service. Pick a mode and a service — the route comes alive.",
+    caller:"CALLER", ct:"Call-taker 112",
+    modeVia:"🔀 Via 112", modeDirect:"📞 Direct call",
+    stHint:"Pick a service to watch the call's route",
+    stVia:"112 received, processed and forwarded the call →", stDirect:"Direct call, bypassing 112 →",
+    only112:"via 112 only",
+    svc:[
+      {n:"101",t:"SES",full:"State Emergency Service of Ukraine",c:"#FF7A1E",direct:true},
+      {n:"102",t:"Police",full:"National Police of Ukraine",c:"#4C8DFF",direct:true},
+      {n:"103",t:"Medical",full:"Emergency Medical Services",c:"#FF5252",direct:true},
+      {n:"104",t:"Gas",full:"Gas Network Emergency Service",c:"#FFB020",direct:true}
+    ],
+    note:"<b>Both routes work in parallel.</b> The single number 112 is best when the caller does not know which service is needed — the operator identifies it and forwards the call. Direct numbers 101–104 give an instant connection to a specific service."
+  },
+  stages:{
+    eyebrow:"Force build-up",
+    h:"On-scene command system",
+    lede:"As the incident grows, the command level scales up. Click through the stages to see the escalation, or walk them in order.",
+    stTitle:"Incident level",
+    sevNames:["Normal operations","Local incident","Complicated incident","Large-scale incident","Regional-level emergency"],
+    forcesH:"Forces engaged",
+    forces:["Dispatch — call handling","Rapid Response — on-scene HQ","MOG — reinforcement","Regional Commission"],
+    list:[
+      {who:"Dispatch",t:"Stage 1 · Initial response",acts:["Receiving the report","Dispatching units","Additional unit call-up"],c:"#3AD68F"},
+      {who:"Rapid Response",t:"Stage 2 · On-scene HQ",acts:["Setting up the HQ","Reconnaissance","Force build-up"],c:"#4C8DFF"},
+      {who:"MOG",t:"Stage 3 · Reinforced command",acts:["Resource support","Planning","Public communication"],c:"#FFB020"},
+      {who:"Regional Commission",t:"Stage 4 · Regional level",acts:["Service cooperation","Interagency planning","Additional engagement"],c:"#FF5252"}
+    ]
+  },
+  plan:{
+    eyebrow:"Roadmap",
+    h:"Implementation plan",
+    lede:"Five steps for the system to work the same way at every level.",
+    steps:[
+      {t:"Delineation",d:"A clear split of responsibility zones between levels and units."},
+      {t:"Authority",d:"Defined rights and duties for every role in the command system."},
+      {t:"SOP",d:"Standard operating procedures — the same action algorithms for everyone."},
+      {t:"Training",d:"Personnel preparation: training courses, testing, certification."},
+      {t:"Practice",d:"Drills and real incidents, followed by debriefs and improvement."}
+    ]
+  },
+  net:{
+    eyebrow:"Unified network",
+    h:"Unified network of emergency management centers of the SES of Ukraine",
+    lede:"Four levels — one system. Click a pyramid level to see who works there.",
+    detEmpty:"Select a pyramid level — its description will appear here.",
+    levels:[
+      {t:"State level",who:"The State Emergency Management Center (SEMC)",d:"Nationwide strategic coordination: 17 units, 126 personnel, interagency cooperation and round-the-clock duty.",tag:"126 staff · 24/7"},
+      {t:"Regional level",who:"Regional Emergency Management Centers",d:"Command of the oblast's forces and assets: operations coordination, dispatch, analytics and forecasting.",tag:"every oblast"},
+      {t:"District level",who:"Operational Communication Unit",d:"District-level communication and dispatch: call intake, unit dispatch, cooperation with services.",tag:"district"},
+      {t:"Local level",who:"Operational duty units · community rescue officers",d:"The first link of response: unit duty crews and safety officers directly in communities.",tag:"community"}
+    ]
+  },
+  areas:{
+    eyebrow:"Joint structure",
+    h:"The Center's areas of activity",
+    lede:"Five areas working as a single mechanism. Click an area to see what it covers.",
+    core:"Areas of activity",
+    coreSub:"(joint structure)",
+    detEmpty:"Select an area on the diagram — its description will appear here.",
+    items:[
+      {ic:"🤝",t:"Cooperation",d:"Coordination with ministries, agencies, local authorities and international partners. Shared protocols and a common operational picture."},
+      {ic:"🔭",t:"Reconnaissance",d:"Collecting and verifying situational data: ground, aerial (UAV) and technical reconnaissance, threat monitoring."},
+      {ic:"📦",t:"Resources",d:"Accounting, planning and allocation of forces and assets: equipment, fuel and reserves for force build-up."},
+      {ic:"⚙️",t:"Organisation of operations",d:"Planning and command of unit actions: tasking, execution control, rotations and operational logistics."},
+      {ic:"📊",t:"Analysis",d:"Analyzing incident progress, forecasting, mapping, statistics and preparing decisions for command."}
+    ]
+  },
+  forces:{
+    eyebrow:"Forces & assets",
+    h:"The Center's operational subordination by areas of activity",
+    lede:"Nine groups of forces and assets the Center coordinates nationwide. Click the numbers on the wave.",
+    selHint:"Select an area on the wave above",
+    items:[
+      {t:"Main forces",d:"The territorial management bodies of the SES of Ukraine and their subordinate units (fire and rescue units).",ic:"🚒"},
+      {t:"Main Mobile Rescue Center",d:"The Main Mobile Rescue Center of the Rapid Response and the Mobile Rescue Center — main and mobile rapid response rescue centers.",ic:"🚁"},
+      {t:"Educational institutions",d:"National University of Civil Protection of Ukraine (Cherkasy) and Lviv State University of Life Safety (Lviv).",ic:"🎓"},
+      {t:"Hydrometeorological Center",d:"Hydrometeorological infrastructure, including tectonic, hydrological and radiological reconnaissance.",ic:"🌦️"},
+      {t:"Communications",d:"Communication and Control Center of the State Emergency Service (Pereyaslav) and the National Centralised Civil Protection Notification System.",ic:"📡"},
+      {t:"Aviation",d:"The Main aviation search and rescue coordination center and the Special civil protection aviation detachment.",ic:"✈️"},
+      {t:"State administration subdivisions",d:"Civil protection departments of state authorities.",ic:"🏛️"},
+      {t:"Coordination",d:"Water rescue (Odesa), mountain rescue (Lviv), mining rescue (Kryvyi Rih).",ic:"🧗"},
+      {t:"Pyrotechnics",d:"Interregional Center for Humanitarian Demining and Rapid Response.",ic:"💥"}
+    ]
+  },
+  footer:"SESU Ukraine · Training module 1 · Emergency management"
+}
+};
+
+/* =============== STATE =============== */
+let lang = 'uk';
+let curScreen = 0;
+let mogSel = -1;
+let netSel = -1;
+let scenSel = -1;
+let s112mode = 'via';
+let stagesArmed = 0;
+let simTimer = [];
+const SCREENS = ['home','dcuns','net','rcuns','mog','ods','ppu','s112','stages','plan'];
+
+/* =============== RENDER =============== */
+function t(){ return I[lang]; }
+
+function render(){
+  const d = t();
+  document.documentElement.lang = lang==='uk'?'uk':'en';
+  document.getElementById('kbdTxt').textContent = d.kbd;
+  document.getElementById('footer').textContent = d.footer;
+  document.getElementById('btn-uk').classList.toggle('on',lang==='uk');
+  document.getElementById('btn-en').classList.toggle('on',lang==='en');
+
+  // nav
+  document.getElementById('nav').innerHTML = d.nav.map((n,i)=>
+    `<button class="navbtn ${i===curScreen?'active':''}" onclick="go(${i})">${n}</button>`).join('');
+
+  // main
+  document.getElementById('main').innerHTML =
+    rHome(d)+rDcuns(d)+rNet(d)+rRcuns(d)+rMog(d)+rOds(d)+rPpu(d)+rS112(d)+rStages(d)+rPlan(d);
+
+  showScreen(curScreen,false);
+  if(mogSel>=0) selMog(mogSel,false);
+  if(netSel>=0) selNet(netSel,false);
+  ogOpen.forEach((o,i)=>{ if(o){ const e=document.getElementById('ogexp'+i); if(e) e.style.maxHeight=e.scrollHeight+'px'; }});
+  if(ppuDeployed){ const sc=document.getElementById('ppuScene'); if(sc) sc.classList.add('deployed'); }
+  updPresBtn();
+  applyStages();
+}
+
+/* ---------- HOME: ARCHITECTURE ---------- */
+function rHome(d){
+  const A=d.arch;
+  const orgs=A.orgs.map((o,i)=>`
+    <div class="arch-chip" onclick="openOrg(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openOrg(${i})">
+      <span class="act">${o.t}</span>${o.sub?`<span class="asub">${o.sub}</span>`:''}
+    </div>`).join('');
+  const arf=A.arf.map((o,i)=>`
+    <div class="arch-chip arf" onclick="openArf(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openArf(${i})">
+      ${o.spec?`<span class="spec">${o.spec}</span>`:''}
+      <span class="act">${o.t}</span>
+    </div>`).join('');
+  const ogs=A.og.map((g,i)=>`
+    <div class="og-card ${ogOpen[i]?'open':''}" id="ogcard${i}" onclick="toggleOg(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleOg(${i})">
+      <div class="og-head">${g.t}</div>
+      <div class="og-exp" id="ogexp${i}">
+        <div class="og-list">
+          ${g.obl.map((o,oi)=>`<div class="og-obl ${oi===0?'coord':''}">${o}${oi===0?' <b>*</b>':''}</div>`).join('')}
+        </div>
+      </div>
+      <div class="og-hint">${A.ogHint}</div>
+    </div>`).join('');
+  return `<section class="screen" id="scr-home">
+    <div class="section-head" style="padding-top:40px">
+      <div class="eyebrow">${A.eyebrow}</div>
+      <h2 style="max-width:900px">${A.h}</h2>
+      <p class="lede">${A.lede}</p>
+    </div>
+    <div class="arch-root" onclick="go(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go(1)">
+      <div class="art">${A.rootT}</div>
+      <div class="ars">${A.rootS}</div>
+    </div>
+    <div class="arch-connector"></div>
+    <div class="arch-sec"><span>01</span>${A.orgH}</div>
+    <div class="arch-grid">${orgs}</div>
+    <div class="arch-sec"><span>02</span>${A.arfH}</div>
+    <div class="arch-grid">${arf}</div>
+    <div class="arch-sec"><span>03</span>${A.ogH}</div>
+    <div class="og-grid">${ogs}</div>
+    <div class="arch-note"><b>*</b> ${A.coordNote}</div>
+  </section>`;
+}
+let ogOpen=[false,false,false,false,false,false];
+function toggleOg(i){
+  ogOpen[i]=!ogOpen[i];
+  const card=document.getElementById('ogcard'+i), exp=document.getElementById('ogexp'+i);
+  card.classList.toggle('open',ogOpen[i]);
+  exp.style.maxHeight = ogOpen[i] ? exp.scrollHeight+'px' : '0';
+}
+function openOrg(i){
+  const d=t(), o=d.arch.orgs[i];
+  openModal({ic:'🧩',t:o.t,sub:o.sub||d.arch.orgH,body:'<p>'+o.d+'</p>',draft:d.arch.draftNote});
+}
+function openArf(i){
+  const d=t(), o=d.arch.arf[i];
+  const sp = o.spec ? (lang==='uk' ? 'спецпідрозділ «'+o.spec+'»' : 'special unit “'+o.spec+'”') : d.arch.arfH;
+  openModal({ic:'🚁',t:o.t,sub:sp,body:'<p>'+o.d+'</p>',draft:d.arch.draftNote});
+}
+
+/* ---------- DCUNS ---------- *//* ---------- DCUNS ---------- */
+function rDcuns(d){
+  const g = d.dcuns.groups.map((gr,gi)=>`
+    <div class="card click" id="gcard${gi}" onclick="toggleGroup(${gi})" role="button" tabindex="0"
+         onkeydown="if(event.key==='Enter')toggleGroup(${gi})">
+      <span class="count-pill mono">${gr.d.length} ×</span>
+      <div class="num" style="background:${gr.c};color:#0B0F16">${gr.n}</div>
+      <h3>${gr.t}</h3>
+      <div class="expander" id="gexp${gi}">
+        <div class="dept-list">
+          ${gr.d.map((x,i)=>`<div class="dept" style="animation-delay:${i*0.06}s" onclick="event.stopPropagation();openDept(${gi},${i})" role="button" tabindex="0"><i style="background:${gr.c}"></i>${x}</div>`).join('')}
+        </div>
+      </div>
+      <div class="hint" id="ghint${gi}">${d.dcuns.open}</div>
+    </div>`).join('');
+  return `<section class="screen" id="scr-dcuns">
+    <div class="section-head">
+      <div class="eyebrow">${d.dcuns.eyebrow}</div>
+      <h2>${d.dcuns.h}</h2>
+      <p class="lede">${d.dcuns.lede}</p>
+    </div>
+    <div class="grid g2">${g}</div>
+    <div class="personnel-badge">${lang==='uk'?'Загальна чисельність персоналу':'Total number of personnel'}: <b>126</b></div>
+  </section>`;
+}
+function toggleGroup(i){
+  const card=document.getElementById('gcard'+i), exp=document.getElementById('gexp'+i), hint=document.getElementById('ghint'+i);
+  const open = card.classList.toggle('open');
+  exp.style.maxHeight = open ? exp.scrollHeight+'px' : '0';
+  hint.textContent = open ? t().dcuns.close : t().dcuns.open;
+}
+
+/* ---------- NETWORK PYRAMID ---------- */
+function rNet(d){
+  const lv = d.net.levels.map((l,i)=>`
+    <div class="pyr-lv ${netSel===i?'sel':''}" id="pyrlv${i}" onclick="selNet(${i})" role="button" tabindex="0"
+      onkeydown="if(event.key==='Enter')selNet(${i})">
+      <span class="pt">${l.t}</span>
+    </div>`).join('');
+  return `<section class="screen" id="scr-net">
+    <div class="section-head">
+      <div class="eyebrow">${d.net.eyebrow}</div>
+      <h2>${d.net.h}</h2>
+      <p class="lede">${d.net.lede}</p>
+    </div>
+    <div class="net-wrap">
+      <div class="pyr">${lv}</div>
+      <div class="card net-detail" id="netDetail">
+        <h3 id="netDT">—</h3>
+        <p class="who" id="netWho" style="display:none"></p>
+        <p id="netDP">${d.net.detEmpty}</p>
+        <span class="net-tag" id="netTag" style="display:none"></span>
+      </div>
+    </div>
+  </section>`;
+}
+function selNet(i, scroll=true){
+  netSel=i; const d=t();
+  document.querySelectorAll('.pyr-lv').forEach((n,ni)=>n.classList.toggle('sel',ni===i));
+  const l=d.net.levels[i];
+  document.getElementById('netDT').textContent=l.t;
+  const who=document.getElementById('netWho'); who.style.display='block'; who.textContent=l.who;
+  document.getElementById('netDP').textContent=l.d;
+  const tag=document.getElementById('netTag'); tag.style.display='inline-block'; tag.textContent=l.tag;
+  if(scroll && window.innerWidth<980) document.getElementById('netDetail').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ---------- RCUNS ---------- */
+function rRcuns(d){
+  const cards = d.rcuns.cards.map((c,ci)=>`
+    <div class="card rc-card" onclick="openRc(${ci})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openRc(${ci})">
+      <span class="icon">${c.ic}</span>
+      <h3>${c.t}</h3>
+      <ul>${c.d.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>`).join('');
+  return `<section class="screen" id="scr-rcuns">
+    <div class="section-head">
+      <div class="eyebrow">${d.rcuns.eyebrow}</div>
+      <h2>${d.rcuns.h}</h2>
+      <p class="lede">${d.rcuns.lede}</p>
+    </div>
+    <div class="grid g3">${cards}</div>
+  </section>`;
+}
+
+/* ---------- MOG ---------- */
+function rMog(d){
+  const R = 44; // % radius
+  const nodes = d.mog.roles.map((r,i)=>{
+    const ang = -90 + i*60;
+    const x = 50 + R*Math.cos(ang*Math.PI/180);
+    const y = 50 + R*Math.sin(ang*Math.PI/180);
+    return `<div class="mog-node ${mogSel===i?'sel':''}" id="mognode${i}" style="left:${x}%;top:${y}%"
+      onclick="selMog(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')selMog(${i})">
+      <span class="mi">${r.ic}</span><span class="mt">${r.t}</span></div>`;
+  }).join('');
+  return `<section class="screen" id="scr-mog">
+    <div class="section-head">
+      <div class="eyebrow">${d.mog.eyebrow}</div>
+      <h2>${d.mog.h}</h2>
+      <p class="lede">${d.mog.lede}</p>
+    </div>
+    <div class="level-eq">
+      <span class="lv">🏢 ${d.mog.lvl}</span>
+    </div>
+    <div class="mog-wrap">
+      <div class="orbit-box">
+        <div class="orbit-ring"></div>
+        <div class="orbit-core">${d.mog.core}</div>
+        ${nodes}
+      </div>
+      <div class="mog-detail">
+        <div class="card" id="mogDetail">
+          <h3 id="mogDT">${d.mog.detTitle}</h3>
+          <p id="mogDP">${d.mog.detEmpty}</p>
+          <div id="mogSrc"></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function selMog(i, scroll=true){
+  mogSel = i;
+  const d = t();
+  document.querySelectorAll('.mog-node').forEach((n,ni)=>n.classList.toggle('sel',ni===i));
+  const r = d.mog.roles[i];
+  document.getElementById('mogDT').textContent = r.ic+'  '+r.t;
+  document.getElementById('mogDP').textContent = r.desc;
+  document.getElementById('mogSrc').innerHTML =
+    `<p style="margin-top:16px;color:var(--amber);font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase">${d.mog.srcLabel}</p>
+     <div class="src-tags">${r.src.map((s,si)=>`<span class="src-tag" style="animation-delay:${si*0.08}s">${s}</span>`).join('')}</div>`;
+  if(scroll && window.innerWidth<980) document.getElementById('mogDetail').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ---------- MODAL ---------- */
+function openModal(o){
+  document.getElementById('mIc').textContent=o.ic||'☰';
+  document.getElementById('mT').textContent=o.t||'';
+  document.getElementById('mS').textContent=o.sub||'';
+  document.getElementById('mB').innerHTML=o.body||'';
+  document.getElementById('mDraft').textContent=o.draft||'';
+  document.getElementById('mDraft').style.display=o.draft?'block':'none';
+  document.getElementById('modalBack').classList.add('on');
+}
+function closeModal(){ document.getElementById('modalBack').classList.remove('on'); }
+document.addEventListener('click',e=>{ if(e.target===document.getElementById('modalBack')) closeModal(); });
+const DCMAP=[
+  [[0,1],[0,2]],
+  [[2,1],[1,0],[3,2],[3,1],[3,3],[1,2]],
+  [[0,0],[2,0],[1,1],[1,3]],
+  [[3,0],[1,4],[0,3],[0,4],[0,5]]
+];
+function openDept(gi,di){
+  const d=t(), gr=d.dcuns.groups[gi];
+  const mp = DCMAP[gi][di];
+  const paras = d.dcuns.info[mp[0]][mp[1]];
+  openModal({ic:'🏛️',t:gr.d[di],sub:gr.n+' · '+gr.t,
+    body:paras.map(pp=>'<p style="margin-bottom:14px">'+pp+'</p>').join(''),draft:''});
+}
+function openRc(i){
+  const d=t(), c=d.rcuns.cards[i];
+  openModal({ic:c.ic,t:c.t,sub:d.rcuns.eyebrow,
+    body:'<p>'+d.rcuns.info[i]+'</p><ul>'+c.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>',
+    draft:''});
+}
+
+/* ---------- CALL SCENARIOS ---------- */
+function rScenarios(d){
+  const n=d.ods.nds;
+  const tabs=d.ods.scen.map((sc,i)=>
+    `<button class="scen-tab ${scenSel===i?'sel':''}" id="scentab${i}" onclick="runScen(${i})">${sc.btn}</button>`).join('');
+  const legend=d.ods.legend.map(l=>`<span><i style="background:${l[1]}"></i>${l[0]}</span>`).join('');
+  return `<div class="scen-block">
+    <h3 style="font-family:'Unbounded';font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-bottom:8px">${d.ods.scenH}</h3>
+    <p class="lede" style="font-size:16px">${d.ods.scenLede}</p>
+    <div class="scen-tabs">${tabs}</div>
+    <div class="scen-legend">${legend}</div>
+    <div class="scen-grid">
+      <div class="scen-svgbox">
+        <svg viewBox="0 0 980 440" id="scenSvg">
+          <defs>
+            <linearGradient id="ndGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#182A42"/><stop offset="1" stop-color="#0E1826"/>
+            </linearGradient>
+            <linearGradient id="ndGradHot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#243B5C"/><stop offset="1" stop-color="#122032"/>
+            </linearGradient>
+            <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#FF7A1E"/></marker>
+            <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#4C8DFF"/></marker>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#3AD68F"/></marker>
+          </defs>
+          <rect x="395" y="22" width="270" height="100" rx="20" fill="rgba(76,141,255,.05)"/>
+          <rect x="395" y="172" width="270" height="100" rx="20" fill="rgba(76,141,255,.05)"/>
+          <rect x="395" y="322" width="270" height="100" rx="20" fill="rgba(76,141,255,.05)"/>
+          <text x="680" y="72" font-family="JetBrains Mono" font-size="10.5" fill="#5E7390" letter-spacing="3" transform="rotate(90 680 72)" text-anchor="middle">${d.ods.lvls[0]}</text>
+          <text x="680" y="222" font-family="JetBrains Mono" font-size="10.5" fill="#5E7390" letter-spacing="3" transform="rotate(90 680 222)" text-anchor="middle">${d.ods.lvls[1]}</text>
+          <text x="680" y="372" font-family="JetBrains Mono" font-size="10.5" fill="#5E7390" letter-spacing="3" transform="rotate(90 680 372)" text-anchor="middle">${d.ods.lvls[2]}</text>
+          <path class="spath" id="pcR" d="M185,205 C 300,150 340,95 415,75"/>
+          <path class="spath" id="pcV" d="M185,225 L415,222"/>
+          <path class="spath" id="pcC" d="M185,245 C 300,300 340,352 415,372"/>
+          <path class="spath" id="pRV" d="M530,112 L530,182"/>
+          <path class="spath" id="pVC" d="M530,262 L530,332"/>
+          <path class="spath" id="pRT" d="M645,75 C 740,88 762,150 788,205"/>
+          <path class="spath" id="pVT" d="M645,222 L788,224"/>
+          <path class="spath" id="pCT" d="M645,372 C 740,360 762,298 788,245"/>
+          <g class="snode" id="snCaller">
+            <rect x="25" y="180" width="160" height="90" rx="16" fill="url(#ndGradHot)"/>
+            <text class="nt" x="105" y="217" font-size="14" text-anchor="middle">📞 ${n.caller}</text>
+            <text class="ns" x="105" y="242" font-size="9.5" text-anchor="middle">${n.callerS}</text>
+          </g>
+          <g class="snode" id="snRC">
+            <rect x="415" y="32" width="230" height="80" rx="16" fill="url(#ndGrad)"/>
+            <text class="nt" x="530" y="65" font-size="15" text-anchor="middle">🗼 ${n.rc}</text>
+            <text class="ns" x="530" y="90" font-size="10" text-anchor="middle">${n.rcS}</text>
+          </g>
+          <g class="snode" id="snVOZ">
+            <rect x="415" y="182" width="230" height="80" rx="16" fill="url(#ndGrad)"/>
+            <text class="nt" x="530" y="215" font-size="15" text-anchor="middle">🏢 ${n.voz}</text>
+            <text class="ns" x="530" y="240" font-size="10" text-anchor="middle">${n.vozS}</text>
+          </g>
+          <g class="snode" id="snDU">
+            <rect x="415" y="332" width="230" height="80" rx="16" fill="url(#ndGrad)"/>
+            <text class="nt" x="530" y="365" font-size="15" text-anchor="middle">🚨 ${n.du}</text>
+            <text class="ns" x="530" y="390" font-size="10" text-anchor="middle">${n.duS}</text>
+          </g>
+          <g class="snode" id="snTech">
+            <rect x="788" y="180" width="172" height="90" rx="16" fill="url(#ndGradHot)"/>
+            <text class="nt" x="874" y="217" font-size="14" text-anchor="middle">🚒 ${n.tech}</text>
+            <text class="ns" x="874" y="242" font-size="9.5" text-anchor="middle">${n.techS}</text>
+          </g>
+        </svg>
+      </div>
+      <div class="scen-steps" id="scenSteps">
+        <div class="st-title" id="scenTitle">—</div>
+        <p style="color:var(--dim);font-size:14.5px;line-height:1.6" id="scenHintP">${d.ods.scenHint}</p>
+      </div>
+    </div>
+  </div>`;
+}
+let scenTimers=[];
+function firePulse(svgId, pathId, color, dur, rev=false){
+  const svg=document.getElementById(svgId), path=document.getElementById(pathId);
+  if(!svg||!path) return;
+  path.classList.toggle('rev',rev);
+  path.classList.add('lit-'+color[0]);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('r','7');
+  c.setAttribute('fill',{o:'#FF7A1E',b:'#4C8DFF',g:'#3AD68F'}[color]);
+  c.style.filter='drop-shadow(0 0 8px currentColor)';
+  svg.appendChild(c);
+  const len=path.getTotalLength(); const t0=performance.now();
+  function frame(now){
+    const pr=Math.min(1,(now-t0)/dur);
+    const pt=path.getPointAtLength(len*(rev?1-pr:pr));
+    c.setAttribute('cx',pt.x); c.setAttribute('cy',pt.y);
+    if(pr<1) requestAnimationFrame(frame); else c.remove();
+  }
+  requestAnimationFrame(frame);
+}
+function litSNode(id,color){
+  const el=document.getElementById(id); if(!el) return;
+  el.classList.add('lit','lit-'+color);
+}
+function resetScen(){
+  scenTimers.forEach(clearTimeout); scenTimers=[];
+  ['snCaller','snRC','snVOZ','snDU','snTech'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.classList.remove('lit','lit-o','lit-b','lit-g');
+  });
+  document.querySelectorAll('#scenSvg .spath').forEach(pp=>pp.classList.remove('lit-o','lit-b','lit-g','rev'));
+}
+function runScen(i){
+  scenSel=i; const d=t();
+  document.querySelectorAll('.scen-tab').forEach((b,bi)=>b.classList.toggle('sel',bi===i));
+  resetScen();
+  const sc=d.ods.scen[i];
+  // steps panel
+  document.getElementById('scenSteps').innerHTML =
+    `<div class="st-title">${sc.t}</div>`+
+    sc.steps.map((st,si)=>`<div class="scen-step" id="scst${si}"><span class="sn">${si+1}</span><span>${st}</span></div>`).join('');
+  const on=(si,dl)=>scenTimers.push(setTimeout(()=>{const e=document.getElementById('scst'+si);if(e)e.classList.add('on');},dl));
+  const T=(dl,fn)=>scenTimers.push(setTimeout(fn,dl));
+  const D=650;
+  litSNode('snCaller','o'); on(0,100);
+  if(i===0){ // RCUNS
+    T(50,()=>firePulse('scenSvg','pcR','o',D));
+    T(720,()=>litSNode('snRC','o'));
+    T(950,()=>{firePulse('scenSvg','pRT','b',D); on(1,300);});
+    T(1650,()=>litSNode('snTech','b'));
+    T(1250,()=>{firePulse('scenSvg','pRV','g',D); on(2,600);});
+    T(1950,()=>{litSNode('snVOZ','g'); firePulse('scenSvg','pVC','g',D);});
+    T(2650,()=>{litSNode('snDU','g'); on(3,300);});
+  } else if(i===1){ // VOZ
+    T(50,()=>firePulse('scenSvg','pcV','o',D));
+    T(720,()=>litSNode('snVOZ','o'));
+    T(950,()=>{firePulse('scenSvg','pVC','b',D); on(1,300);});
+    T(1650,()=>{litSNode('snDU','b'); firePulse('scenSvg','pCT','b',D);});
+    T(2350,()=>litSNode('snTech','b'));
+    T(1250,()=>{firePulse('scenSvg','pRV','g',D,true); on(2,600);});
+    T(1950,()=>{litSNode('snRC','g'); on(3,700);});
+  } else { // in person to duty officer
+    T(50,()=>firePulse('scenSvg','pcC','o',D));
+    T(720,()=>litSNode('snDU','o'));
+    T(950,()=>{firePulse('scenSvg','pVC','g',D,true); on(1,300);});
+    T(1650,()=>{litSNode('snVOZ','g'); firePulse('scenSvg','pVT','b',D); on(2,300);});
+    T(2350,()=>litSNode('snTech','b'));
+    T(2000,()=>{firePulse('scenSvg','pRV','g',D,true); on(3,600);});
+    T(2700,()=>litSNode('snRC','g'));
+  }
+}
+
+/* ---------- ODS ---------- */
+function rOds(d){
+  const chain = d.ods.chain.map((c,i)=>`
+    ${i>0?`<div class="chain-link" id="clink${i-1}"><span class="dot"></span></div>`:''}
+    <div class="chain-node" id="cnode${i}" onclick="litNode(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')litNode(${i})">
+      <div class="cn-ic">${c.ic}</div>
+      <div><div class="cn-t">${c.t}</div><div class="cn-s">${c.s}</div></div>
+    </div>`).join('');
+  const roles = d.ods.roles.map(r=>`
+    <div class="card role-card">
+      <span class="rl" style="color:${r.c};border:1px solid ${r.c};background:transparent">${r.lv}</span>
+      <h3>${r.t}</h3>
+      <ul>${r.d.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>`).join('');
+  return `<section class="screen" id="scr-ods">
+    <div class="section-head">
+      <div class="eyebrow">${d.ods.eyebrow}</div>
+      <h2>${d.ods.h}</h2>
+      <p class="lede">${d.ods.lede}</p>
+    </div>
+    <div class="facts-strip">${d.ods.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+    ${rScenarios(d)}
+    <div class="ods-wrap">
+      <div>
+        <div class="sim-bar">
+          <button class="btn btn-primary" onclick="runSim()">${d.ods.sim}</button>
+          <button class="btn btn-ghost" onclick="resetSim()">${d.ods.reset}</button>
+          <span class="sim-status" id="simStatus"><span class="led"></span><span id="simTxt">${d.ods.stIdle}</span></span>
+        </div>
+        <div class="chain">${chain}</div>
+      </div>
+      <div>
+        <h3 style="font-family:'Unbounded';font-weight:600;font-size:17px;margin-bottom:16px">${d.ods.rolesH}</h3>
+        <div class="role-cards">${roles}</div>
+      </div>
+    </div>
+    <div class="algo-wrap">
+      <h3 style="font-family:'Unbounded';font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-bottom:8px">${d.ods.algoH}</h3>
+      <p class="lede" style="font-size:16px">${d.ods.algoLede}</p>
+      <div class="algo-track">
+        ${d.ods.algo.map((a,i)=>`<div class="algo-step" style="animation:screenIn .5s ${i*0.08}s both">
+          <span class="an">STEP 0${i+1}</span><span class="ai">${a.ic}</span>
+          <h4>${a.t}</h4><p>${a.d}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+function litNode(i){ document.getElementById('cnode'+i).classList.toggle('lit'); }
+function clearSimTimers(){ simTimer.forEach(clearTimeout); simTimer=[]; }
+function resetSim(){
+  clearSimTimers();
+  for(let i=0;i<5;i++){ const n=document.getElementById('cnode'+i); if(n) n.classList.remove('lit'); }
+  for(let i=0;i<4;i++){ const l=document.getElementById('clink'+i); if(l) l.classList.remove('flow'); }
+  const st=document.getElementById('simStatus'); st.classList.remove('run');
+  document.getElementById('simTxt').textContent = t().ods.stIdle;
+}
+function runSim(){
+  resetSim();
+  const st=document.getElementById('simStatus'); st.classList.add('run');
+  document.getElementById('simTxt').textContent = t().ods.stRun;
+  const stepMs=850;
+  for(let i=0;i<5;i++){
+    simTimer.push(setTimeout(()=>{
+      document.getElementById('cnode'+i).classList.add('lit');
+      if(i<4) document.getElementById('clink'+i).classList.add('flow');
+      if(i===4){ document.getElementById('simTxt').textContent = t().ods.stDone; }
+    }, 120 + i*stepMs));
+  }
+}
+
+/* ---------- PPU (Mobile Command Post) ---------- */
+function rPpu(d){
+  const P=d.ppu;
+  const stats=P.stats.map(x=>`<div class="ppu-stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const caps=P.caps.map((c,i)=>`
+    <div class="cap-card" onclick="openCap(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openCap(${i})">
+      <span class="ci">${c.ic}</span><h4>${c.t}</h4><p>${c.d}</p>
+    </div>`).join('');
+  const fleet=P.fleet.map((f,i)=>`
+    <div class="fleet-card" onclick="openFleet(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFleet(${i})">
+      <div class="fo">${f.org}</div>
+      <div class="fv">🚛 ${f.veh}</div>
+      <span class="fs">${f.seats} ${P.seats}</span>
+    </div>`).join('');
+  return `<section class="screen" id="scr-ppu">
+    <div class="section-head">
+      <div class="eyebrow">${P.eyebrow}</div>
+      <h2>${P.h}</h2>
+      <p class="lede">${P.lede}</p>
+    </div>
+    <div class="ppu-bar">
+      <button class="btn btn-primary" id="ppuBtn" onclick="togglePpu()">${ppuDeployed?P.pack:P.deploy}</button>
+      <span class="ppu-phase" id="ppuPhase"><span class="led"></span><span id="ppuPhaseTxt">—</span></span>
+    </div>
+    <div class="ppu-scene ${ppuDeployed?'deployed':''}" id="ppuScene">
+      <svg viewBox="0 0 940 340" id="ppuSvg">
+        <line x1="0" y1="300" x2="940" y2="300" stroke="var(--line2)" stroke-width="2"/>
+        <line x1="0" y1="300" x2="940" y2="300" stroke="rgba(255,255,255,.04)" stroke-width="26" stroke-dasharray="2 30"/>
+        <!-- masts (behind truck) -->
+        <g class="mast">
+          <rect x="356" y="120" width="7" height="100" rx="3" fill="#3B516F"/>
+          <g class="mast-top">
+            <rect x="341" y="106" width="37" height="15" rx="4" fill="#4C8DFF"/>
+            <line x1="359.5" y1="106" x2="359.5" y2="88" stroke="#4C8DFF" stroke-width="3"/>
+            <g class="waves">
+              <circle cx="359" cy="88" r="6" fill="none" stroke="#4C8DFF" stroke-width="2"/>
+              <circle cx="359" cy="88" r="6" fill="none" stroke="#4C8DFF" stroke-width="2"/>
+              <circle cx="359" cy="88" r="6" fill="none" stroke="#4C8DFF" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+        <g class="mast mast2">
+          <rect x="606" y="140" width="6" height="80" rx="3" fill="#3B516F"/>
+          <g class="mast-top">
+            <rect x="592" y="126" width="34" height="14" rx="4" fill="#FFB020"/>
+            <path class="beam" d="M609,140 L520,300 L700,300 Z" fill="#FFB020" opacity="0"/>
+          </g>
+        </g>
+        <!-- truck -->
+        <g>
+          <rect x="330" y="196" width="290" height="86" rx="10" fill="url(#ppuKung)"/>
+          <rect x="330" y="196" width="290" height="86" rx="10" fill="none" stroke="#3B516F" stroke-width="1.5"/>
+          <text x="475" y="232" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="21" fill="#E9EFF7">${lang==='uk'?'ППУ · ДСНС':'MCP · SES'}</text>
+          <text x="475" y="256" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8DA2BB" letter-spacing="3">MOBILE COMMAND POST</text>
+          <rect x="620" y="216" width="74" height="66" rx="8" fill="#16283E" stroke="#3B516F" stroke-width="1.5"/>
+          <rect x="632" y="228" width="40" height="24" rx="4" fill="#0B1524" stroke="#4C8DFF" stroke-width="1"/>
+          <circle cx="378" cy="296" r="22" fill="#0B1524" stroke="#3B516F" stroke-width="4"/>
+          <circle cx="470" cy="296" r="22" fill="#0B1524" stroke="#3B516F" stroke-width="4"/>
+          <circle cx="655" cy="296" r="22" fill="#0B1524" stroke="#3B516F" stroke-width="4"/>
+          <!-- orange stripe -->
+          <rect x="330" y="268" width="290" height="8" fill="var(--orange)" opacity=".85"/>
+          <!-- starlink -->
+          <g class="starlink">
+            <rect x="540" y="176" width="44" height="9" rx="3" fill="#DDE7F5" transform="rotate(-16 562 180)"/>
+            <rect x="558" y="185" width="6" height="12" fill="#8DA2BB"/>
+            <path class="sat-link" d="M566,168 L850,40" stroke="#3AD68F" stroke-width="2" fill="none"/>
+            <text x="856" y="36" font-size="17">🛰️</text>
+          </g>
+          <!-- workstations glow -->
+          <g class="ws">
+            <circle class="ws-dot" cx="352" cy="212" r="4" fill="#3AD68F"/>
+            <circle class="ws-dot" cx="368" cy="212" r="4" fill="#3AD68F" style="animation-delay:.4s"/>
+            <circle class="ws-dot" cx="384" cy="212" r="4" fill="#3AD68F" style="animation-delay:.8s"/>
+            <circle class="ws-dot" cx="400" cy="212" r="4" fill="#3AD68F" style="animation-delay:1.2s"/>
+          </g>
+        </g>
+        <!-- drone -->
+        <g class="drone">
+          <g transform="translate(720,120)">
+            <text font-size="24">🚁</text>
+          </g>
+        </g>
+        <defs>
+          <linearGradient id="ppuKung" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1A2C46"/><stop offset="1" stop-color="#101C2E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="ppu-stats">${stats}</div>
+    <h3 style="font-family:'Unbounded';font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-bottom:16px">${P.capH}</h3>
+    <div class="cap-grid">${caps}</div>
+    <div style="margin-top:44px">
+      <h3 style="font-family:'Unbounded';font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-bottom:8px">${P.fleetH}</h3>
+      <p class="lede" style="font-size:16px;margin-bottom:18px">${P.fleetLede}</p>
+      <div class="fleet-grid">${fleet}</div>
+      <div class="ppu-fnote">${P.fnote}</div>
+    </div>
+  </section>`;
+}
+let ppuDeployed=false, ppuTimers=[];
+function togglePpu(){ setPpu(!ppuDeployed); }
+function setPpu(on){
+  ppuDeployed=on;
+  ppuTimers.forEach(clearTimeout); ppuTimers=[];
+  const sc=document.getElementById('ppuScene'); if(!sc) return;
+  sc.classList.toggle('deployed',on);
+  const P=t().ppu;
+  document.getElementById('ppuBtn').textContent = on?P.pack:P.deploy;
+  const ph=document.getElementById('ppuPhase'), pt=document.getElementById('ppuPhaseTxt');
+  if(!on){ ph.classList.remove('run','done'); pt.textContent='—'; return; }
+  ph.classList.add('run'); ph.classList.remove('done');
+  P.phases.forEach((txt,i)=>{
+    ppuTimers.push(setTimeout(()=>{
+      pt.textContent=txt;
+      if(i===P.phases.length-1){ ph.classList.remove('run'); ph.classList.add('done'); }
+    }, i===0?100:i*1100));
+  });
+}
+function openCap(i){
+  const d=t(), c=d.ppu.caps[i];
+  openModal({ic:c.ic,t:c.t,sub:d.ppu.h,
+    body:'<p>'+c.d+'</p><ul>'+c.eq.map(x=>'<li>'+x+'</li>').join('')+'</ul>',draft:''});
+}
+function openFleet(i){
+  const d=t(), f=d.ppu.fleet[i];
+  openModal({ic:'🚛',t:f.org,sub:f.veh+' · '+f.seats+' '+d.ppu.seats,
+    body:'<p>'+f.d+'</p>',draft:''});
+}
+
+/* ---------- 112 ---------- */
+function rS112(d){
+  const sv = d.s112;
+  const ys=[70,175,280,385];
+  const services = sv.svc.map((v,i)=>`
+    <g class="s112node" id="svc${i}">
+      <circle class="badge" cx="646" cy="${ys[i]}" r="27" fill="${v.c}" fill-opacity=".13" stroke="${v.c}" stroke-width="1.6"/>
+      <text x="646" y="${ys[i]+1}" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono" font-weight="700" font-size="13.5" fill="${v.c}">${v.n}</text>
+      <text class="svg-label" x="692" y="${ys[i]-4}" font-size="17">${v.t}</text>
+      <text class="svg-sub" x="692" y="${ys[i]+18}" font-size="10.5">${v.full}</text>
+    </g>
+    <path class="route" id="route${i}" d="M470,228 C 552,228 552,${ys[i]} 619,${ys[i]}"/>
+    <path class="route droute" id="direct${i}" d="M90,190 L90,16 L560,16 L560,${ys[i]} L619,${ys[i]}" stroke-dasharray="7 6"/>
+  `).join('');
+  const btns = sv.svc.map((v,i)=>`
+    <button class="svc-btn ${s112mode==='direct'&&!v.direct?'disabled':''}" id="svcbtn${i}" onclick="call112(${i})">
+      <i style="background:${v.c}"></i>${v.n} · ${v.t}</button>`).join('');
+  return `<section class="screen" id="scr-s112">
+    <div class="section-head">
+      <div class="eyebrow">${sv.eyebrow}</div>
+      <h2>${sv.h}</h2>
+      <p class="lede">${sv.lede}</p>
+    </div>
+    <div class="s112-wrap">
+      <div class="mode-tabs">
+        <button class="mode-tab ${s112mode==='via'?'sel':''}" onclick="setMode112('via')">${sv.modeVia}</button>
+        <button class="mode-tab ${s112mode==='direct'?'sel':''}" onclick="setMode112('direct')">${sv.modeDirect}</button>
+      </div>
+      <div class="s112-svgbox ${s112mode==='direct'?'mode-direct':'mode-via'}" id="s112Diagram">
+      <svg viewBox="0 0 960 450" id="svg112">
+        <path class="route" id="routeA" d="M128,228 L298,228"/>
+        <g id="callerNode">
+          <circle class="badge" cx="90" cy="228" r="38" fill="var(--panel2)" stroke="var(--line2)" stroke-width="1.5"/>
+          <text x="90" y="224" text-anchor="middle" dominant-baseline="central" font-size="26">📞</text>
+          <text class="svg-sub" x="90" y="282" font-size="11.5" text-anchor="middle" letter-spacing="2">${sv.caller}</text>
+        </g>
+        <g id="node112">
+          <rect class="node-rect" x="298" y="176" width="172" height="104" rx="18" stroke="var(--orange)" stroke-width="1.6"/>
+          <text x="384" y="228" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="36" fill="var(--orange)">112</text>
+          <text class="svg-sub" x="384" y="262" font-size="11" text-anchor="middle">${sv.ct}</text>
+        </g>
+        ${services}
+      </svg>
+      </div>
+      <div class="svc-btns">${btns}</div>
+      <div class="s112-status" id="s112Status">${sv.stHint}</div>
+      <div class="direct-note">${sv.note}</div>
+    </div>
+  </section>`;
+}
+let s112timers=[];
+function setMode112(m){
+  s112mode=m; const sv=t().s112;
+  const dg=document.getElementById('s112Diagram');
+  if(dg){ dg.classList.toggle('mode-direct',m==='direct'); dg.classList.toggle('mode-via',m==='via'); }
+  document.querySelectorAll('.mode-tab').forEach((b,bi)=>b.classList.toggle('sel',(bi===0)===(m==='via')));
+  sv.svc.forEach((v,i)=>{
+    const b=document.getElementById('svcbtn'+i);
+    if(b) b.classList.toggle('disabled', m==='direct'&&!v.direct);
+  });
+  reset112();
+  document.getElementById('s112Status').textContent = sv.stHint;
+}
+function reset112(){
+  s112timers.forEach(clearTimeout); s112timers=[];
+  const svg=document.getElementById('svg112'); if(!svg) return;
+  svg.querySelectorAll('.route').forEach(r=>r.classList.remove('lit'));
+  svg.querySelectorAll('.s112node').forEach(n=>n.classList.remove('node-lit'));
+  document.getElementById('callerNode').classList.remove('node-lit');
+  document.getElementById('node112').classList.remove('node-lit');
+}
+function call112(i){
+  reset112();
+  const sv=t().s112, v=sv.svc[i];
+  const st=document.getElementById('s112Status');
+  document.getElementById('callerNode').classList.add('node-lit');
+  if(s112mode==='direct' && v.direct){
+    // caller -> service directly (dashed highway)
+    document.getElementById('direct'+i).classList.add('lit');
+    firePulse('svg112','direct'+i, i===0?'o':i===1?'b':i===2?'o':'b', 1300);
+    s112timers.push(setTimeout(()=>{
+      document.getElementById('svc'+i).classList.add('node-lit');
+      st.innerHTML = sv.stDirect+' <b>'+v.n+' — '+v.full+'</b>';
+    },1350));
+  } else {
+    // caller -> 112 -> service
+    document.getElementById('routeA').classList.add('lit');
+    firePulse('svg112','routeA','o',550);
+    s112timers.push(setTimeout(()=>document.getElementById('node112').classList.add('node-lit'),560));
+    s112timers.push(setTimeout(()=>{
+      document.getElementById('route'+i).classList.add('lit');
+      firePulse('svg112','route'+i,'b',700);
+    },850));
+    s112timers.push(setTimeout(()=>{
+      document.getElementById('svc'+i).classList.add('node-lit');
+      st.innerHTML = sv.stVia+' <b>'+v.n+' — '+v.full+'</b>';
+    },1600));
+  }
+}
+
+/* ---------- STAGES ---------- */
+function rStages(d){
+  const s=d.stages;
+  const list = s.list.map((st,i)=>`
+    <div class="stage" id="stage${i}" onclick="armStage(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')armStage(${i})">
+      <div class="st-num" id="stnum${i}">${i+1}</div>
+      <div>
+        <div class="st-t">${st.t}</div>
+        <div class="st-who">◈ ${st.who}</div>
+        <div class="stage-acts">${st.acts.map(a=>`<span class="act-tag">${a}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  const forces = s.forces.map((f,i)=>`
+    <div class="force" id="force${i}"><span class="fdot"></span>${f}</div>`).join('');
+  return `<section class="screen" id="scr-stages">
+    <div class="section-head">
+      <div class="eyebrow">${s.eyebrow}</div>
+      <h2>${s.h}</h2>
+      <p class="lede">${s.lede}</p>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage-track">${list}</div>
+      <div class="sev-panel">
+        <div class="card">
+          <h3 style="margin-bottom:2px">${s.stTitle}</h3>
+          <div class="sev-gauge"><div class="sev-fill" id="sevFill"></div></div>
+          <div class="sev-label"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="sev-name" id="sevName">${s.sevNames[0]}</div>
+          <p style="font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:18px">${s.forcesH}</p>
+          <div class="forces">${forces}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function armStage(i){
+  stagesArmed = (stagesArmed===i+1)? i : i+1;
+  applyStages();
+}
+function applyStages(){
+  const s=t().stages;
+  for(let i=0;i<4;i++){
+    const el=document.getElementById('stage'+i); if(!el) return;
+    const on = i<stagesArmed;
+    el.classList.toggle('armed',on);
+    const num=document.getElementById('stnum'+i);
+    num.style.background = on ? s.list[i].c : 'transparent';
+    el.style.borderColor = on ? s.list[i].c : 'var(--line)';
+    document.getElementById('force'+i).classList.toggle('on',on);
+  }
+  const fill=document.getElementById('sevFill');
+  const pct = stagesArmed*25;
+  fill.style.width = pct+'%';
+  const cols=['var(--green)','var(--green)','var(--blue)','var(--amber)','var(--red)'];
+  fill.style.background = cols[stagesArmed];
+  document.getElementById('sevName').textContent = s.sevNames[stagesArmed];
+}
+
+/* ---------- PLAN ---------- */
+function rPlan(d){
+  const steps = d.plan.steps.map((s,i)=>`
+    <div class="plan-step" style="animation:screenIn .5s ${i*0.08}s both">
+      <span class="pn">0${i+1}</span>
+      <h3>${s.t}</h3><p>${s.d}</p>
+    </div>`).join('');
+  return `<section class="screen" id="scr-plan">
+    <div class="section-head">
+      <div class="eyebrow">${d.plan.eyebrow}</div>
+      <h2>${d.plan.h}</h2>
+      <p class="lede">${d.plan.lede}</p>
+    </div>
+    <div class="plan-track">${steps}</div>
+  </section>`;
+}
+
+/* =============== NAVIGATION =============== */
+function showScreen(i, scrollTop=true){
+  curScreen=i;
+  SCREENS.forEach((s,si)=>{
+    const el=document.getElementById('scr-'+s);
+    if(el) el.classList.toggle('on',si===i);
+  });
+  document.querySelectorAll('.navbtn').forEach((b,bi)=>b.classList.toggle('active',bi===i));
+  if(scrollTop) window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(i){ if(presActive) stopPres(); showScreen(i); }
+function setLang(l){
+  if(l===lang) return;
+  lang=l;
+  clearSimTimers(); s112timers.forEach(clearTimeout); s112timers=[];
+  render();
+}
+/* ---------- PRESENTATION MODE (click-to-advance) ---------- */
+let presActive=false, presSteps=[], presIdx=-1;
+function goAuto(i){ showScreen(i); }
+function buildPresSteps(){
+  const st=[];
+  st.push(()=>goAuto(0));
+  for(let i=0;i<6;i++) st.push(((k)=>()=>{goAuto(0);if(!ogOpen[k])toggleOg(k);})(i));
+  st.push(()=>goAuto(1));
+  for(let i=0;i<4;i++) st.push(((k)=>()=>{goAuto(1);const c=document.getElementById('gcard'+k); if(c&&!c.classList.contains('open')) toggleGroup(k);})(i));
+  st.push(()=>goAuto(2));
+  for(let i=0;i<4;i++) st.push(((k)=>()=>{goAuto(2);selNet(k,false);})(i));
+  st.push(()=>goAuto(3));
+  st.push(()=>goAuto(4));
+  for(let i=0;i<6;i++) st.push(((k)=>()=>{goAuto(4);selMog(k,false);})(i));
+  st.push(()=>goAuto(5));
+  for(let i=0;i<3;i++) st.push(((k)=>()=>{goAuto(5);runScen(k);})(i));
+  st.push(()=>{goAuto(5);runSim();});
+  st.push(()=>{goAuto(6);setPpu(false);});
+  st.push(()=>{goAuto(6);setPpu(true);});
+  st.push(()=>{goAuto(7);setMode112('via');});
+  for(let i=0;i<4;i++) st.push(((k)=>()=>{goAuto(7);if(s112mode!=='via')setMode112('via');call112(k);})(i));
+  st.push(()=>{goAuto(7);setMode112('direct');});
+  st.push(()=>{goAuto(7);call112(0);});
+  st.push(()=>goAuto(8));
+  for(let i=0;i<4;i++) st.push(((k)=>()=>{goAuto(8);stagesArmed=k+1;applyStages();})(i));
+  st.push(()=>goAuto(9));
+  return st;
+}
+function presExec(){
+  if(presIdx<0||presIdx>=presSteps.length) return;
+  presSteps[presIdx]();
+  const c=document.getElementById('presCounter');
+  if(c) c.textContent=(presIdx+1)+' / '+presSteps.length;
+}
+function presNext(){
+  if(!presActive) return;
+  if(presIdx>=presSteps.length-1){ stopPres(true); return; }
+  presIdx++; presExec();
+}
+function presPrev(){
+  if(!presActive||presIdx<=0) return;
+  presIdx--; presExec();
+}
+function startPres(){
+  presActive=true;
+  presSteps=buildPresSteps(); presIdx=0;
+  document.body.classList.add('pres-mode');
+  updPresBtn();
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  presExec();
+}
+function stopPres(finished=false){
+  presActive=false; presIdx=-1;
+  clearSimTimers(); scenTimers.forEach(clearTimeout); scenTimers=[];
+  s112timers.forEach(clearTimeout); s112timers=[];
+  ppuTimers.forEach(clearTimeout); ppuTimers=[];
+  document.body.classList.remove('pres-mode');
+  updPresBtn();
+  if(finished) goAuto(0);
+}
+function togglePres(){ presActive ? stopPres() : startPres(); }
+function updPresBtn(){
+  const b=document.getElementById('presBtn'); if(!b) return;
+  const d=t();
+  b.textContent = presActive ? '■ '+d.presStop : '▶ '+d.pres;
+  b.classList.toggle('on',presActive);
+}
+
+function toggleFS(){
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(()=>{}); }
+  else{ document.exitFullscreen(); }
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+  if(e.key==='Escape'){ if(document.getElementById('modalBack').classList.contains('on')){closeModal();return;} if(presActive) stopPres(); return; }
+  if(presActive){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){ e.preventDefault(); presNext(); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); presPrev(); }
+    return;
+  }
+  if(e.key==='ArrowRight') go(Math.min(SCREENS.length-1,curScreen+1));
+  if(e.key==='ArrowLeft') go(Math.max(0,curScreen-1));
+});
+
+render();
+</script>
+</body>
+</html>
